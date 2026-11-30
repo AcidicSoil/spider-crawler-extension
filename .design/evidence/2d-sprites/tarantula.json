@@ -1,0 +1,31 @@
+{
+  "result": {
+    "data": {
+      "creature": "spider",
+      "design": "tarantula",
+      "feet": "1379,276,1;1335,469,1;1319,272,1;1370,479,1;1279,284,0;1330,488,0;1245,306,0;1290,484,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "4",
+      "scale": "1.00",
+      "skin": "venom",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "1521",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "1317.6",
+      "y": "382.3"
+    },
+    "pixels": 35294,
+    "size": [
+      1920,
+      1080
+    ]
+  }
+}
+

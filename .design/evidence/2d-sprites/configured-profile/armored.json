@@ -1,0 +1,31 @@
+{
+  "result": {
+    "size": [
+      1920,
+      1080
+    ],
+    "state": {
+      "creature": "spider",
+      "design": "armored",
+      "feet": "504,243,0;612,205,0;505,282,0;635,237,0;514,305,0;642,261,0;530,325,0;642,286,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "8",
+      "scale": "0.65",
+      "skin": "custom:white widow",
+      "spriteStatus": "active",
+      "state": "idle",
+      "steps": "489",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "572.2",
+      "y": "265.4"
+    },
+    "visible": 6193
+  }
+}
+

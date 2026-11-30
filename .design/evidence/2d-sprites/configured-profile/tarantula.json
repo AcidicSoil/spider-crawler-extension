@@ -1,0 +1,31 @@
+{
+  "result": {
+    "size": [
+      1920,
+      1080
+    ],
+    "state": {
+      "creature": "spider",
+      "design": "tarantula",
+      "feet": "1700,687,0;1633,781,0;1676,656,0;1596,770,0;1655,643,0;1577,754,0;1631,636,0;1563,734,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "8",
+      "scale": "0.65",
+      "skin": "custom:white widow",
+      "spriteStatus": "active",
+      "state": "idle",
+      "steps": "675",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "1631.1",
+      "y": "709.3"
+    },
+    "visible": 5966
+  }
+}
+

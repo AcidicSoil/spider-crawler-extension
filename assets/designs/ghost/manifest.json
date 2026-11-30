@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "id": "ghost",
+  "display_name": "Pale Wraith Ghost Spider",
+  "source_sha256": {
+    "static": "0dc336caed7547075f774f80842ffefc1a3009d76b96f4da3b4bcfb18359bf01",
+    "animated": "020c4c8795af91b1460ef486a40e97ca0f72935fe11fb47966bc2d647a647ad3"
+  },
+  "projection": {
+    "canvas": [
+      640,
+      640
+    ],
+    "origin": [
+      320.0,
+      320.0
+    ],
+    "pixels_per_unit": 128,
+    "forward": "+X",
+    "down": "+Y"
+  },
+  "legs": {
+    "fl": {
+      "hip": [
+        67.84,
+        -52.48
+      ],
+      "knee": [
+        92.16,
+        -127.0016
+      ],
+      "foot": [
+        138.24,
+        -182.7584
+      ],
+      "upper": "leg_fl_upper",
+      "lower": "leg_fl_lower"
+    },
+    "fr": {
+      "hip": [
+        67.84,
+        52.48
+      ],
+      "knee": [
+        92.16,
+        127.0016
+      ],
+      "foot": [
+        138.24,
+        182.7584
+      ],
+      "upper": "leg_fr_upper",
+      "lower": "leg_fr_lower"
+    },
+    "m1l": {
+      "hip": [
+        33.28,
+        -52.48
+      ],
+      "knee": [
+        20.48,
+        -170.368
+      ],
+      "foot": [
+        20.48,
+        -219.9296
+      ],
+      "upper": "leg_m1l_upper",
+      "lower": "leg_m1l_lower"
+    },
+    "m1r": {
+      "hip": [
+        33.28,
+        52.48
+      ],
+      "knee": [
+        20.48,
+        170.368
+      ],
+      "foot": [
+        20.48,
+        219.9296
+      ],
+      "upper": "leg_m1r_upper",
+      "lower": "leg_m1r_lower"
+    },
+    "m2l": {
+      "hip": [
+        -2.56,
+        -52.48
+      ],
+      "knee": [
+        -35.84,
+        -165.7216
+      ],
+      "foot": [
+        -58.88,
+        -216.832
+      ],
+      "upper": "leg_m2l_upper",
+      "lower": "leg_m2l_lower"
+    },
+    "m2r": {
+      "hip": [
+        -2.56,
+        52.48
+      ],
+      "knee": [
+        -35.84,
+        165.7216
+      ],
+      "foot": [
+        -58.88,
+        216.832
+      ],
+      "upper": "leg_m2r_upper",
+      "lower": "leg_m2r_lower"
+    },
+    "rl": {
+      "hip": [
+        -25.6,
+        -52.48
+      ],
+      "knee": [
+        -80.64,
+        -130.0992
+      ],
+      "foot": [
+        -133.12,
+        -188.9536
+      ],
+      "upper": "leg_rl_upper",
+      "lower": "leg_rl_lower"
+    },
+    "rr": {
+      "hip": [
+        -25.6,
+        52.48
+      ],
+      "knee": [
+        -80.64,
+        130.0992
+      ],
+      "foot": [
+        -133.12,
+        188.9536
+      ],
+      "upper": "leg_rr_upper",
+      "lower": "leg_rr_lower"
+    }
+  },
+  "groups": {
+    "leg_fl_lower": [
+      "leg_fl_lower",
+      "detail_fl_toe",
+      "detail_spectral_leg_glow_fl"
+    ],
+    "leg_fl_upper": [
+      "leg_fl_upper",
+      "joint_fl_knee",
+      "joint_fl_hip",
+      "detail_spectral_joint_fl"
+    ],
+    "leg_fr_lower": [
+      "leg_fr_lower",
+      "detail_fr_toe",
+      "detail_spectral_leg_glow_fr"
+    ],
+    "leg_fr_upper": [
+      "leg_fr_upper",
+      "joint_fr_knee",
+      "joint_fr_hip",
+      "detail_spectral_joint_fr"
+    ],
+    "leg_m1l_lower": [
+      "leg_m1l_lower",
+      "joint_m1l_knee",
+      "detail_m1l_toe",
+      "detail_spectral_joint_m1l",
+      "detail_spectral_leg_glow_m1l"
+    ],
+    "leg_m1l_upper": [
+      "leg_m1l_upper",
+      "joint_m1l_hip"
+    ],
+    "leg_m1r_lower": [
+      "leg_m1r_lower",
+      "joint_m1r_knee",
+      "detail_m1r_toe",
+      "detail_spectral_joint_m1r",
+      "detail_spectral_leg_glow_m1r"
+    ],
+    "leg_m1r_upper": [
+      "leg_m1r_upper",
+      "joint_m1r_hip"
+    ],
+    "leg_m2l_lower": [
+      "leg_m2l_lower",
+      "joint_m2l_knee",
+      "detail_m2l_toe",
+      "detail_spectral_joint_m2l",
+      "detail_spectral_leg_glow_m2l"
+    ],
+    "leg_m2l_upper": [
+      "leg_m2l_upper",
+      "joint_m2l_hip"
+    ],
+    "leg_m2r_lower": [
+      "leg_m2r_lower",
+      "joint_m2r_knee",
+      "detail_m2r_toe",
+      "detail_spectral_joint_m2r",
+      "detail_spectral_leg_glow_m2r"
+    ],
+    "leg_m2r_upper": [
+      "leg_m2r_upper",
+      "joint_m2r_hip"
+    ],
+    "leg_rl_lower": [
+      "leg_rl_lower",
+      "joint_rl_knee",
+      "detail_rl_toe",
+      "detail_spectral_joint_rl",
+      "detail_spectral_leg_glow_rl"
+    ],
+    "leg_rl_upper": [
+      "leg_rl_upper",
+      "joint_rl_hip"
+    ],
+    "leg_rr_lower": [
+      "leg_rr_lower",
+      "joint_rr_knee",
+      "detail_rr_toe",
+      "detail_spectral_joint_rr",
+      "detail_spectral_leg_glow_rr"
+    ],
+    "leg_rr_upper": [
+      "leg_rr_upper",
+      "joint_rr_hip"
+    ],
+    "body": [
+      "body_cephalothorax",
+      "body_abdomen",
+      "body_pedicel",
+      "detail_spectral_core",
+      "detail_spectral_heart",
+      "detail_spectral_eyes_l",
+      "detail_spectral_eye_glow_l",
+      "detail_spectral_fang_l",
+      "detail_spectral_eyes_r",
+      "detail_spectral_eye_glow_r",
+      "detail_spectral_fang_r",
+      "detail_wisp_01",
+      "detail_wisp_02",
+      "detail_wisp_03",
+      "detail_wisp_04",
+      "detail_wisp_05",
+      "detail_wisp_06",
+      "detail_wisp_07",
+      "detail_wisp_08",
+      "detail_wisp_09",
+      "detail_wisp_10",
+      "detail_wisp_11",
+      "detail_wisp_12",
+      "detail_wisp_13",
+      "detail_wisp_14",
+      "detail_wisp_15",
+      "detail_wisp_16",
+      "detail_wisp_17",
+      "detail_wisp_18",
+      "detail_wisp_19",
+      "detail_wisp_20",
+      "detail_wisp_21",
+      "detail_wisp_22",
+      "detail_wisp_23",
+      "detail_wisp_24",
+      "detail_ectoplasm_band_1",
+      "detail_ectoplasm_band_2",
+      "detail_ectoplasm_band_3",
+      "detail_ectoplasm_band_4"
+    ]
+  },
+  "appendage_clips": {},
+  "draw_order": [
+    "leg_fl_lower",
+    "leg_fl_upper",
+    "leg_fr_lower",
+    "leg_fr_upper",
+    "leg_m1l_lower",
+    "leg_m1l_upper",
+    "leg_m1r_lower",
+    "leg_m1r_upper",
+    "leg_m2l_lower",
+    "leg_m2l_upper",
+    "leg_m2r_lower",
+    "leg_m2r_upper",
+    "leg_rl_lower",
+    "leg_rl_upper",
+    "leg_rr_lower",
+    "leg_rr_upper",
+    "body"
+  ],
+  "sprites": {
+    "leg_m1l_upper": {
+      "page": 0,
+      "rect": [
+        0,
+        0,
+        33,
+        134
+      ],
+      "source_offset": [
+        332,
+        146
+      ],
+      "pivot": [
+        21.28,
+        121.52
+      ],
+      "endpoint": [
+        8.48,
+        3.632
+      ]
+    },
+    "leg_m1r_upper": {
+      "page": 0,
+      "rect": [
+        35,
+        0,
+        33,
+        134
+      ],
+      "source_offset": [
+        332,
+        360
+      ],
+      "pivot": [
+        21.28,
+        12.48
+      ],
+      "endpoint": [
+        8.48,
+        130.368
+      ]
+    },
+    "leg_m2l_upper": {
+      "page": 0,
+      "rect": [
+        70,
+        0,
+        54,
+        130
+      ],
+      "source_offset": [
+        276,
+        150
+      ],
+      "pivot": [
+        41.44,
+        117.52
+      ],
+      "endpoint": [
+        8.16,
+        4.2784
+      ]
+    },
+    "leg_m2r_upper": {
+      "page": 0,
+      "rect": [
+        126,
+        0,
+        54,
+        130
+      ],
+      "source_offset": [
+        276,
+        360
+      ],
+      "pivot": [
+        41.44,
+        12.48
+      ],
+      "endpoint": [
+        8.16,
+        125.7216
+      ]
+    },
+    "body": {
+      "page": 0,
+      "rect": [
+        182,
+        0,
+        283,
+        118
+      ],
+      "source_offset": [
+        150,
+        261
+      ],
+      "pivot": [
+        170.0,
+        59.0
+      ]
+    },
+    "leg_fl_upper": {
+      "page": 0,
+      "rect": [
+        467,
+        0,
+        48,
+        98
+      ],
+      "source_offset": [
+        376,
+        182
+      ],
+      "pivot": [
+        11.84,
+        85.52
+      ],
+      "endpoint": [
+        36.16,
+        10.9984
+      ]
+    },
+    "leg_fr_upper": {
+      "page": 0,
+      "rect": [
+        517,
+        0,
+        48,
+        98
+      ],
+      "source_offset": [
+        376,
+        360
+      ],
+      "pivot": [
+        11.84,
+        12.48
+      ],
+      "endpoint": [
+        36.16,
+        87.0016
+      ]
+    },
+    "leg_rl_upper": {
+      "page": 0,
+      "rect": [
+        567,
+        0,
+        75,
+        96
+      ],
+      "source_offset": [
+        232,
+        184
+      ],
+      "pivot": [
+        62.4,
+        83.52
+      ],
+      "endpoint": [
+        7.36,
+        5.9008
+      ]
+    },
+    "leg_rr_upper": {
+      "page": 0,
+      "rect": [
+        644,
+        0,
+        75,
+        96
+      ],
+      "source_offset": [
+        232,
+        360
+      ],
+      "pivot": [
+        62.4,
+        12.48
+      ],
+      "endpoint": [
+        7.36,
+        90.0992
+      ]
+    },
+    "leg_rl_lower": {
+      "page": 0,
+      "rect": [
+        721,
+        0,
+        73,
+        79
+      ],
+      "source_offset": [
+        178,
+        122
+      ],
+      "pivot": [
+        61.36,
+        67.9008
+      ],
+      "endpoint": [
+        8.88,
+        9.0464
+      ]
+    },
+    "leg_rr_lower": {
+      "page": 0,
+      "rect": [
+        796,
+        0,
+        73,
+        79
+      ],
+      "source_offset": [
+        178,
+        439
+      ],
+      "pivot": [
+        61.36,
+        11.0992
+      ],
+      "endpoint": [
+        8.88,
+        69.9536
+      ]
+    },
+    "leg_fl_lower": {
+      "page": 0,
+      "rect": [
+        871,
+        0,
+        63,
+        72
+      ],
+      "source_offset": [
+        404,
+        128
+      ],
+      "pivot": [
+        8.16,
+        64.9984
+      ],
+      "endpoint": [
+        54.24,
+        9.2416
+      ]
+    },
+    "leg_fr_lower": {
+      "page": 0,
+      "rect": [
+        936,
+        0,
+        63,
+        72
+      ],
+      "source_offset": [
+        404,
+        440
+      ],
+      "pivot": [
+        8.16,
+        7.0016
+      ],
+      "endpoint": [
+        54.24,
+        62.7584
+      ]
+    },
+    "leg_m2l_lower": {
+      "page": 0,
+      "rect": [
+        1001,
+        0,
+        44,
+        72
+      ],
+      "source_offset": [
+        252,
+        94
+      ],
+      "pivot": [
+        32.16,
+        60.2784
+      ],
+      "endpoint": [
+        9.12,
+        9.168
+      ]
+    },
+    "leg_m2r_lower": {
+      "page": 0,
+      "rect": [
+        1047,
+        0,
+        44,
+        72
+      ],
+      "source_offset": [
+        252,
+        474
+      ],
+      "pivot": [
+        32.16,
+        11.7216
+      ],
+      "endpoint": [
+        9.12,
+        62.832
+      ]
+    },
+    "leg_m1l_lower": {
+      "page": 0,
+      "rect": [
+        1093,
+        0,
+        23,
+        70
+      ],
+      "source_offset": [
+        329,
+        91
+      ],
+      "pivot": [
+        11.48,
+        58.632
+      ],
+      "endpoint": [
+        11.48,
+        9.0704
+      ]
+    },
+    "leg_m1r_lower": {
+      "page": 0,
+      "rect": [
+        1118,
+        0,
+        23,
+        70
+      ],
+      "source_offset": [
+        329,
+        479
+      ],
+      "pivot": [
+        11.48,
+        11.368
+      ],
+      "endpoint": [
+        11.48,
+        60.9296
+      ]
+    }
+  },
+  "pages": [
+    {
+      "file": "atlas-0.png",
+      "width": 2048,
+      "height": 256,
+      "sha256": "ee8d2ff0175aa030a32478331c254d943bf9124af5c7a3e02c2fb53d0cd24153"
+    }
+  ],
+  "review": {
+    "alpha_silhouette_iou": 0.99998
+  }
+}

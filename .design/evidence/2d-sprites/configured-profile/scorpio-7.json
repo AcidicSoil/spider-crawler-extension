@@ -1,0 +1,31 @@
+{
+  "result": {
+    "size": [
+      1920,
+      1080
+    ],
+    "state": {
+      "creature": "spider",
+      "design": "scorpio-7",
+      "feet": "1520,565,1;1462,656,1;1516,551,0;1435,647,1;1476,525,1;1405,625,1;1445,514,0;1385,600,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "3",
+      "scale": "0.65",
+      "skin": "custom:white widow",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "633",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "1435.0",
+      "y": "570.8"
+    },
+    "visible": 11146
+  }
+}
+

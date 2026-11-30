@@ -82,6 +82,9 @@
   let lastScrollX = 0;
   let lastScrollY = 0;
   let sp = null;
+  let spriteAsset = null;
+  let spriteRequest = null;
+  let spriteStatus = 'original';
   const rings = [];                   // {x,y,t}
   const cocoons = [];                 // {x,y,w,h,t,dur}
   const jev = { busy: false, lastMs: null, perLink: null, error: null, errorAt: 0, calls: 0 };
@@ -105,11 +108,12 @@
   }
 
   // 2-bone IK: the knee that bends away from the body axis.
-  function solveKnee(hx, hy, fx, fy, l1, l2, side) {
+  function solveKnee(hx, hy, fx, fy, l1, l2, side, bend) {
     const dx = fx - hx;
     const dy = fy - hy;
     const d = Math.hypot(dx, dy) || 0.001;
-    const dc = clamp(d, Math.abs(l1 - l2) + 0.5, l1 + l2 - 0.5);
+    const margin = bend ? 0.00001 : 0.5;
+    const dc = clamp(d, Math.abs(l1 - l2) + margin, l1 + l2 - margin);
     const base = Math.atan2(dy, dx);
     const a = Math.acos(clamp((l1 * l1 + dc * dc - l2 * l2) / (2 * l1 * dc), -1, 1));
     const nx = -Math.sin(sp.h) * side;
@@ -118,7 +122,7 @@
     const k2 = { x: hx + Math.cos(base - a) * l1, y: hy + Math.sin(base - a) * l1 };
     const o1 = (k1.x - sp.x) * nx + (k1.y - sp.y) * ny;
     const o2 = (k2.x - sp.x) * nx + (k2.y - sp.y) * ny;
-    return o1 >= o2 ? k1 : k2;
+    return bend === 1 ? k1 : bend === -1 ? k2 : o1 >= o2 ? k1 : k2;
   }
 
   // ---- creature construction -----------------------------------------------
@@ -130,10 +134,8 @@
     { ang: 2.55, reach: 1.10 },
   ];
 
-  function buildSpider(x, y, h) {
-    const scale = (window.innerWidth < 640 ? 0.7 : 1) * clamp(+cfg.size || 1, 0.5, 2);
-    const kind = cfg.creature;
-    const R = (kind === 'octopus' ? 104 : 112) * scale;
+  function makeLegs(kind, scale, R) {
+    if (kind === 'spider' && spriteAsset) return self.SpiderSprites.rig(spriteAsset.data, R);
     const legs = [];
     if (kind !== 'slime') {
       for (const side of [-1, 1]) {
@@ -153,6 +155,19 @@
         });
       }
     }
+    return legs;
+  }
+
+  function plantLegs() {
+    sp.legs = makeLegs(sp.kindOf, sp.scale, sp.R);
+    for (const leg of sp.legs) leg.foot = toWorld(leg.rest.x, leg.rest.y);
+  }
+
+  function buildSpider(x, y, h) {
+    const scale = (window.innerWidth < 640 ? 0.7 : 1) * clamp(+cfg.size || 1, 0.5, 2);
+    const kind = cfg.creature;
+    const R = (kind === 'octopus' ? 104 : 112) * scale;
+    const legs = makeLegs(kind, scale, R);
     const prev = sp;
     sp = {
       x, y, h: h == null ? Math.random() * Math.PI * 2 : h,
@@ -167,6 +182,47 @@
       const w = toWorld(leg.rest.x, leg.rest.y);
       leg.foot = { x: w.x, y: w.y };
     }
+  }
+
+  function clearSprite() {
+    spriteRequest?.controller.abort();
+    spriteRequest = null;
+    if (spriteAsset) {
+      self.SpiderSprites.dispose(spriteAsset);
+      spriteAsset = null;
+      if (sp) plantLegs();
+    }
+    spriteStatus = 'original';
+  }
+
+  function syncSprite() {
+    const id = cfg.design || 'original';
+    if (!running || cfg.creature !== 'spider' || id === 'original') {
+      clearSprite();
+      return;
+    }
+    if (spriteRequest?.id === id) return;
+    clearSprite();
+    if (!self.SpiderSprites || !Object.hasOwn(self.SpiderShared.DESIGNS || {}, id)) {
+      spriteStatus = 'fallback';
+      return;
+    }
+    const request = {id, controller: new AbortController()};
+    spriteRequest = request;
+    spriteStatus = 'loading';
+    const path = 'assets/designs/' + id + '/';
+    const base = HAS_STORAGE ? chrome.runtime.getURL(path) : new URL(path, location.href).href;
+    self.SpiderSprites.load(id, base, request.controller.signal).then(asset => {
+      if (spriteRequest !== request || !running) {
+        self.SpiderSprites.dispose(asset);
+        return;
+      }
+      spriteAsset = asset;
+      spriteStatus = 'active';
+      plantLegs();
+    }).catch(() => {
+      if (spriteRequest === request) spriteStatus = 'fallback';
+    });
   }
 
   // ---- DOM ----------------------------------------------------------------
@@ -504,6 +560,7 @@
     sp.target = null;
     sp.kind = null;
     sp.state = 'collect';
+    sp.collectKind = kind;
   }
 
   // ---- simulation -----------------------------------------------------------
@@ -623,7 +680,10 @@
         continue;
       }
       const hip = toWorld(leg.hip.x, leg.hip.y);
-      const reachMax = (leg.l1 + leg.l2) * 0.96;
+      // Projected Blender legs can be nearly straight at rest.
+      const restReach = Math.hypot(leg.rest.x-leg.hip.x, leg.rest.y-leg.hip.y);
+      const reachMax = leg.key ? Math.max((leg.l1 + leg.l2) * 0.96, restReach + 0.5 * sp.scale)
+        : (leg.l1 + leg.l2) * 0.96;
       const dHip = Math.hypot(leg.foot.x - hip.x, leg.foot.y - hip.y);
       const dIdeal = Math.hypot(leg.foot.x - ideal.x, leg.foot.y - ideal.y);
       if ((dIdeal > thresh && !steppingGroup[1 - leg.group]) || dHip > reachMax) {
@@ -643,15 +703,20 @@
     g.shadowBlur = blur;
   }
 
-  function drawLeg(g, leg, r8) {
-    const k = skin;
+  function legPose(leg) {
     const hip = toWorld(leg.hip.x, leg.hip.y);
     const nx = -Math.sin(sp.h) * leg.side;
     const ny = Math.cos(sp.h) * leg.side;
     const lift = leg.lift * sp.R * 0.12;
     const fx = leg.foot.x + nx * lift;
     const fy = leg.foot.y + ny * lift;
-    const knee = solveKnee(hip.x, hip.y, fx, fy, leg.l1, leg.l2 * (1 + leg.lift * 0.05), leg.side);
+    const knee = solveKnee(hip.x, hip.y, fx, fy, leg.l1, leg.l2 * (1 + leg.lift * 0.05), leg.side, leg.bend);
+    return {hip,knee,foot:{x:fx,y:fy},nx,ny};
+  }
+
+  function drawLeg(g, leg, r8) {
+    const k = skin;
+    const {hip,knee,foot:{x:fx,y:fy},nx,ny} = legPose(leg);
     const s = sp.scale;
     const mx = lerp(knee.x, fx, 0.55) + nx * 4 * s;
     const my = lerp(knee.y, fy, 0.55) + ny * 4 * s;
@@ -1187,6 +1252,10 @@
       drawOctoBody(g, now, r8);
       return;
     }
+    if (spriteAsset) {
+      self.SpiderSprites.draw(g, spriteAsset, sp, legPose, now, r8);
+      return;
+    }
     for (const leg of order) drawLeg(g, leg, r8);
     drawBody(g, now, r8);
   }
@@ -1236,6 +1305,8 @@
     d.jevError = jev.error || '';
     d.scale = sp.scale.toFixed(2);
     d.creature = sp.kindOf;
+    d.design = spriteAsset?.data.id || 'original';
+    d.spriteStatus = spriteStatus;
     d.trail = String(sp.trail.length);
   }
 
@@ -1293,6 +1364,7 @@
     lastScrollX = window.scrollX;
     lastScrollY = window.scrollY;
     buildSpider(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * (0.25 + Math.random() * 0.5));
+    syncSprite();
     lastTs = 0;
     lastContextCheck = 0;
     rafId = requestAnimationFrame(tick);
@@ -1301,6 +1373,7 @@
   function stop() {
     if (!running) return;
     running = false;
+    clearSprite();
     cancelAnimationFrame(rafId);
     flush();
     releaseTarget();
@@ -1331,6 +1404,7 @@
     if (!running) { start(); return; }
     applyLook();
     if (sp && (cfg.size !== prevSize || cfg.creature !== sp.kindOf)) buildSpider(sp.x, sp.y, sp.h);
+    syncSprite();
   }
 
   window.addEventListener('resize', () => {

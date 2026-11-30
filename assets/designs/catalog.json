@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "designs": [
+    {
+      "id": "armored",
+      "name": "Crimson Aegis Armored Spider",
+      "manifest": "armored/manifest.json",
+      "preview": "armored/preview.png",
+      "atlas_pages": 1,
+      "bytes": 158399
+    },
+    {
+      "id": "ballista-spider",
+      "name": "Ballista Spider",
+      "manifest": "ballista-spider/manifest.json",
+      "preview": "ballista-spider/preview.png",
+      "atlas_pages": 1,
+      "bytes": 108903
+    },
+    {
+      "id": "crystalline",
+      "name": "Amethyst Crystal Spider",
+      "manifest": "crystalline/manifest.json",
+      "preview": "crystalline/preview.png",
+      "atlas_pages": 1,
+      "bytes": 105479
+    },
+    {
+      "id": "ghost",
+      "name": "Pale Wraith Ghost Spider",
+      "manifest": "ghost/manifest.json",
+      "preview": "ghost/preview.png",
+      "atlas_pages": 1,
+      "bytes": 138591
+    },
+    {
+      "id": "jumping-spider",
+      "name": "Velvet Jumping Spider",
+      "manifest": "jumping-spider/manifest.json",
+      "preview": "jumping-spider/preview.png",
+      "atlas_pages": 1,
+      "bytes": 105180
+    },
+    {
+      "id": "mechanical",
+      "name": "Sentinel Mechanical Spider",
+      "manifest": "mechanical/manifest.json",
+      "preview": "mechanical/preview.png",
+      "atlas_pages": 1,
+      "bytes": 114928
+    },
+    {
+      "id": "scorpio-7",
+      "name": "SCORPIO-7",
+      "manifest": "scorpio-7/manifest.json",
+      "preview": "scorpio-7/preview.png",
+      "atlas_pages": 2,
+      "bytes": 2284238
+    },
+    {
+      "id": "stylized",
+      "name": "Bubblegum Stylized Robo Spider",
+      "manifest": "stylized/manifest.json",
+      "preview": "stylized/preview.png",
+      "atlas_pages": 1,
+      "bytes": 136346
+    },
+    {
+      "id": "tarantula",
+      "name": "Rustback Tarantula",
+      "manifest": "tarantula/manifest.json",
+      "preview": "tarantula/preview.png",
+      "atlas_pages": 1,
+      "bytes": 149529
+    }
+  ]
+}

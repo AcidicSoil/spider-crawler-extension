@@ -1,0 +1,31 @@
+{
+  "result": {
+    "data": {
+      "creature": "spider",
+      "design": "ghost",
+      "feet": "790,422,1;776,608,1;730,419,1;781,626,1;683,432,0;734,636,0;649,454,0;694,632,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "4",
+      "scale": "1.00",
+      "skin": "venom",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "1383",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "728.4",
+      "y": "528.8"
+    },
+    "pixels": 33666,
+    "size": [
+      1920,
+      1080
+    ]
+  }
+}
+

@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "id": "jumping-spider",
+  "display_name": "Velvet Jumping Spider",
+  "source_sha256": {
+    "static": "8194a2aeba97fcac85f55193df5aba162c43732b57a411a8727c9b4205109692",
+    "animated": "8f775a1af828a78bb7a6f2d737682956a670cafdaf443ddfff97f1c1d60fbea4"
+  },
+  "projection": {
+    "canvas": [
+      640,
+      640
+    ],
+    "origin": [
+      320.0,
+      320.0
+    ],
+    "pixels_per_unit": 128,
+    "forward": "+X",
+    "down": "+Y"
+  },
+  "legs": {
+    "fl": {
+      "hip": [
+        67.84,
+        -47.36
+      ],
+      "knee": [
+        92.16,
+        -83.968
+      ],
+      "foot": [
+        138.24,
+        -120.832
+      ],
+      "upper": "leg_fl_upper",
+      "lower": "leg_fl_lower"
+    },
+    "fr": {
+      "hip": [
+        67.84,
+        47.36
+      ],
+      "knee": [
+        92.16,
+        83.968
+      ],
+      "foot": [
+        138.24,
+        120.832
+      ],
+      "upper": "leg_fr_upper",
+      "lower": "leg_fr_lower"
+    },
+    "m1l": {
+      "hip": [
+        33.28,
+        -47.36
+      ],
+      "knee": [
+        20.48,
+        -112.64
+      ],
+      "foot": [
+        20.48,
+        -145.408
+      ],
+      "upper": "leg_m1l_upper",
+      "lower": "leg_m1l_lower"
+    },
+    "m1r": {
+      "hip": [
+        33.28,
+        47.36
+      ],
+      "knee": [
+        20.48,
+        112.64
+      ],
+      "foot": [
+        20.48,
+        145.408
+      ],
+      "upper": "leg_m1r_upper",
+      "lower": "leg_m1r_lower"
+    },
+    "m2l": {
+      "hip": [
+        -2.56,
+        -47.36
+      ],
+      "knee": [
+        -35.84,
+        -109.568
+      ],
+      "foot": [
+        -58.88,
+        -143.36
+      ],
+      "upper": "leg_m2l_upper",
+      "lower": "leg_m2l_lower"
+    },
+    "m2r": {
+      "hip": [
+        -2.56,
+        47.36
+      ],
+      "knee": [
+        -35.84,
+        109.568
+      ],
+      "foot": [
+        -58.88,
+        143.36
+      ],
+      "upper": "leg_m2r_upper",
+      "lower": "leg_m2r_lower"
+    },
+    "rl": {
+      "hip": [
+        -25.6,
+        -47.36
+      ],
+      "knee": [
+        -80.64,
+        -86.016
+      ],
+      "foot": [
+        -133.12,
+        -124.928
+      ],
+      "upper": "leg_rl_upper",
+      "lower": "leg_rl_lower"
+    },
+    "rr": {
+      "hip": [
+        -25.6,
+        47.36
+      ],
+      "knee": [
+        -80.64,
+        86.016
+      ],
+      "foot": [
+        -133.12,
+        124.928
+      ],
+      "upper": "leg_rr_upper",
+      "lower": "leg_rr_lower"
+    }
+  },
+  "groups": {
+    "leg_fl_lower": [
+      "leg_fl_lower",
+      "detail_fl_toe"
+    ],
+    "leg_fl_upper": [
+      "leg_fl_upper",
+      "joint_fl_knee",
+      "joint_fl_hip"
+    ],
+    "leg_fr_lower": [
+      "leg_fr_lower",
+      "detail_fr_toe"
+    ],
+    "leg_fr_upper": [
+      "leg_fr_upper",
+      "joint_fr_knee",
+      "joint_fr_hip"
+    ],
+    "leg_m1l_lower": [
+      "leg_m1l_lower",
+      "joint_m1l_knee",
+      "detail_m1l_toe"
+    ],
+    "leg_m1l_upper": [
+      "leg_m1l_upper",
+      "joint_m1l_hip"
+    ],
+    "leg_m1r_lower": [
+      "leg_m1r_lower",
+      "joint_m1r_knee",
+      "detail_m1r_toe"
+    ],
+    "leg_m1r_upper": [
+      "leg_m1r_upper",
+      "joint_m1r_hip"
+    ],
+    "leg_m2l_lower": [
+      "leg_m2l_lower",
+      "joint_m2l_knee",
+      "detail_m2l_toe"
+    ],
+    "leg_m2l_upper": [
+      "leg_m2l_upper",
+      "joint_m2l_hip"
+    ],
+    "leg_m2r_lower": [
+      "leg_m2r_lower",
+      "joint_m2r_knee",
+      "detail_m2r_toe"
+    ],
+    "leg_m2r_upper": [
+      "leg_m2r_upper",
+      "joint_m2r_hip"
+    ],
+    "leg_rl_lower": [
+      "leg_rl_lower",
+      "detail_rl_toe"
+    ],
+    "leg_rl_upper": [
+      "leg_rl_upper",
+      "joint_rl_knee",
+      "joint_rl_hip"
+    ],
+    "leg_rr_lower": [
+      "leg_rr_lower",
+      "detail_rr_toe"
+    ],
+    "leg_rr_upper": [
+      "leg_rr_upper",
+      "joint_rr_knee",
+      "joint_rr_hip"
+    ],
+    "body": [
+      "body_cephalothorax",
+      "body_abdomen",
+      "body_pedicel",
+      "detail_eye_main_l_rim",
+      "detail_eye_main_l",
+      "detail_eye_main_l_glint",
+      "detail_eye_main_r_rim",
+      "detail_eye_main_r",
+      "detail_eye_main_r_glint",
+      "detail_eye_small_01",
+      "detail_eye_small_02",
+      "detail_eye_small_03",
+      "detail_eye_small_04",
+      "detail_fang_r",
+      "detail_fang_l",
+      "detail_abdomen_spot_1",
+      "detail_abdomen_spot_2",
+      "detail_abdomen_spot_3",
+      "detail_forehead_band"
+    ]
+  },
+  "appendage_clips": {},
+  "draw_order": [
+    "leg_fl_lower",
+    "leg_fl_upper",
+    "leg_fr_lower",
+    "leg_fr_upper",
+    "leg_m1l_lower",
+    "leg_m1l_upper",
+    "leg_m1r_lower",
+    "leg_m1r_upper",
+    "leg_m2l_lower",
+    "leg_m2l_upper",
+    "leg_m2r_lower",
+    "leg_m2r_upper",
+    "leg_rl_lower",
+    "leg_rl_upper",
+    "leg_rr_lower",
+    "leg_rr_upper",
+    "body"
+  ],
+  "sprites": {
+    "body": {
+      "page": 0,
+      "rect": [
+        0,
+        0,
+        237,
+        124
+      ],
+      "source_offset": [
+        197,
+        258
+      ],
+      "pivot": [
+        123.0,
+        62.0
+      ]
+    },
+    "leg_m1l_upper": {
+      "page": 0,
+      "rect": [
+        239,
+        0,
+        38,
+        85
+      ],
+      "source_offset": [
+        330,
+        203
+      ],
+      "pivot": [
+        23.28,
+        69.64
+      ],
+      "endpoint": [
+        10.48,
+        4.36
+      ]
+    },
+    "leg_m1r_upper": {
+      "page": 0,
+      "rect": [
+        279,
+        0,
+        38,
+        85
+      ],
+      "source_offset": [
+        330,
+        352
+      ],
+      "pivot": [
+        23.28,
+        15.36
+      ],
+      "endpoint": [
+        10.48,
+        80.64
+      ]
+    },
+    "leg_m2l_upper": {
+      "page": 0,
+      "rect": [
+        319,
+        0,
+        57,
+        84
+      ],
+      "source_offset": [
+        275,
+        204
+      ],
+      "pivot": [
+        42.44,
+        68.64
+      ],
+      "endpoint": [
+        9.16,
+        6.432
+      ]
+    },
+    "leg_m2r_upper": {
+      "page": 0,
+      "rect": [
+        378,
+        0,
+        57,
+        84
+      ],
+      "source_offset": [
+        275,
+        352
+      ],
+      "pivot": [
+        42.44,
+        15.36
+      ],
+      "endpoint": [
+        9.16,
+        77.568
+      ]
+    },
+    "leg_rl_upper": {
+      "page": 0,
+      "rect": [
+        437,
+        0,
+        84,
+        68
+      ],
+      "source_offset": [
+        225,
+        220
+      ],
+      "pivot": [
+        69.4,
+        52.64
+      ],
+      "endpoint": [
+        14.36,
+        13.984
+      ]
+    },
+    "leg_rr_upper": {
+      "page": 0,
+      "rect": [
+        523,
+        0,
+        84,
+        68
+      ],
+      "source_offset": [
+        225,
+        352
+      ],
+      "pivot": [
+        69.4,
+        15.36
+      ],
+      "endpoint": [
+        14.36,
+        54.016
+      ]
+    },
+    "leg_fl_upper": {
+      "page": 0,
+      "rect": [
+        609,
+        0,
+        53,
+        66
+      ],
+      "source_offset": [
+        373,
+        222
+      ],
+      "pivot": [
+        14.84,
+        50.64
+      ],
+      "endpoint": [
+        39.16,
+        14.032
+      ]
+    },
+    "leg_fr_upper": {
+      "page": 0,
+      "rect": [
+        664,
+        0,
+        53,
+        66
+      ],
+      "source_offset": [
+        373,
+        352
+      ],
+      "pivot": [
+        14.84,
+        15.36
+      ],
+      "endpoint": [
+        39.16,
+        51.968
+      ]
+    },
+    "leg_m2r_lower": {
+      "page": 0,
+      "rect": [
+        719,
+        0,
+        46,
+        58
+      ],
+      "source_offset": [
+        252,
+        415
+      ],
+      "pivot": [
+        32.16,
+        14.568
+      ],
+      "endpoint": [
+        9.12,
+        48.36
+      ]
+    },
+    "leg_rl_lower": {
+      "page": 0,
+      "rect": [
+        767,
+        0,
+        70,
+        58
+      ],
+      "source_offset": [
+        178,
+        186
+      ],
+      "pivot": [
+        61.36,
+        47.984
+      ],
+      "endpoint": [
+        8.88,
+        9.072
+      ]
+    },
+    "leg_rr_lower": {
+      "page": 0,
+      "rect": [
+        839,
+        0,
+        70,
+        58
+      ],
+      "source_offset": [
+        178,
+        396
+      ],
+      "pivot": [
+        61.36,
+        10.016
+      ],
+      "endpoint": [
+        8.88,
+        48.928
+      ]
+    },
+    "leg_m2l_lower": {
+      "page": 0,
+      "rect": [
+        911,
+        0,
+        46,
+        57
+      ],
+      "source_offset": [
+        252,
+        167
+      ],
+      "pivot": [
+        32.16,
+        43.432
+      ],
+      "endpoint": [
+        9.12,
+        9.64
+      ]
+    },
+    "leg_fl_lower": {
+      "page": 0,
+      "rect": [
+        959,
+        0,
+        64,
+        56
+      ],
+      "source_offset": [
+        403,
+        190
+      ],
+      "pivot": [
+        9.16,
+        46.032
+      ],
+      "endpoint": [
+        55.24,
+        9.168
+      ]
+    },
+    "leg_fr_lower": {
+      "page": 0,
+      "rect": [
+        1025,
+        0,
+        64,
+        56
+      ],
+      "source_offset": [
+        403,
+        394
+      ],
+      "pivot": [
+        9.16,
+        9.968
+      ],
+      "endpoint": [
+        55.24,
+        46.832
+      ]
+    },
+    "leg_m1l_lower": {
+      "page": 0,
+      "rect": [
+        1091,
+        0,
+        29,
+        56
+      ],
+      "source_offset": [
+        326,
+        165
+      ],
+      "pivot": [
+        14.48,
+        42.36
+      ],
+      "endpoint": [
+        14.48,
+        9.592
+      ]
+    },
+    "leg_m1r_lower": {
+      "page": 0,
+      "rect": [
+        1122,
+        0,
+        29,
+        56
+      ],
+      "source_offset": [
+        326,
+        419
+      ],
+      "pivot": [
+        14.48,
+        13.64
+      ],
+      "endpoint": [
+        14.48,
+        46.408
+      ]
+    }
+  },
+  "pages": [
+    {
+      "file": "atlas-0.png",
+      "width": 2048,
+      "height": 128,
+      "sha256": "b00d844ffeaf115dcdfdd10507d5a7fce301c3cbdc078f61b38616942c1878c3"
+    }
+  ],
+  "review": {
+    "alpha_silhouette_iou": 0.99989
+  }
+}

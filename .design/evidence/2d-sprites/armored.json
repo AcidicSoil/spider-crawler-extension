@@ -1,0 +1,31 @@
+{
+  "result": {
+    "data": {
+      "creature": "spider",
+      "design": "armored",
+      "feet": "410,517,0;453,688,0;383,618,0;401,720,0;310,537,0;355,729,0;296,534,0;319,724,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "8",
+      "scale": "1.00",
+      "skin": "venom",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "1303",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "344.5",
+      "y": "624.3"
+    },
+    "pixels": 34725,
+    "size": [
+      1920,
+      1080
+    ]
+  }
+}
+

@@ -3,7 +3,9 @@
   "name": "Spider Crawler",
   "version": "1.2.0",
   "description": "Animated browser spider with backend-guided link targets, local System One support and skins.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "http://127.0.0.1/*",
     "http://localhost/*",
@@ -17,8 +19,15 @@
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["shared.js", "content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared.js",
+        "sprite-renderer.js",
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -36,5 +45,17 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "options_page": "options.html"
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/designs/*/manifest.json",
+        "assets/designs/*/atlas-*.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
 }

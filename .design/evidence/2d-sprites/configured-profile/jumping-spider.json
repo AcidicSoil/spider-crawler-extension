@@ -1,0 +1,31 @@
+{
+  "result": {
+    "size": [
+      1920,
+      1080
+    ],
+    "state": {
+      "creature": "spider",
+      "design": "jumping-spider",
+      "feet": "1119,289,1;1057,363,1;1086,254,1;1012,343,1;1028,214,1;986,324,0;995,200,1;957,294,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "2",
+      "scale": "0.65",
+      "skin": "custom:white widow",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "562",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "1011.9",
+      "y": "272.2"
+    },
+    "visible": 8789
+  }
+}
+

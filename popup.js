@@ -1,4 +1,4 @@
-const { DEFAULTS, SKINS } = self.SpiderShared;
+const { DEFAULTS, SKINS, DESIGNS = {} } = self.SpiderShared;
 const $ = (id) => document.getElementById(id);
 function fillSkins(sel, settings) {
   sel.innerHTML = '';
@@ -27,6 +27,11 @@ chrome.storage.local.get(Object.assign({}, DEFAULTS, { crawlLog: [], jevKeySet: 
   $('mode').value = v.mode;
   $('creature').value = v.creature;
   fillSkins($('skin'), v);
+  $('design').innerHTML = '';
+  $('design').add(new Option('Original', 'original'));
+  for (const [id,name] of Object.entries(DESIGNS)) $('design').add(new Option(name,id));
+  $('design').value = Object.hasOwn(DESIGNS,v.design) ? v.design : 'original';
+  $('design').disabled = v.creature !== 'spider';
   $('count').textContent = String((v.crawlLog || []).length);
   updateJev(v);
 });
@@ -59,7 +64,14 @@ $('enabled').addEventListener('change', () => {
   else chrome.storage.session.remove(key, notify);
 });
 $('mode').addEventListener('change', () => chrome.storage.local.set({ mode: $('mode').value }));
-$('creature').addEventListener('change', () => chrome.storage.local.set({ creature: $('creature').value }));
+$('creature').addEventListener('change', () => {
+  $('design').disabled = $('creature').value !== 'spider';
+  chrome.storage.local.set({ creature: $('creature').value });
+});
+$('design').addEventListener('change', () => {
+  const design = $('design').value;
+  if (design === 'original' || Object.hasOwn(DESIGNS,design)) chrome.storage.local.set({design});
+});
 $('skin').addEventListener('change', () => chrome.storage.local.set({ skin: $('skin').value }));
 let huntTimer = null;
 $('hunt').addEventListener('input', () => {

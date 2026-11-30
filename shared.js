@@ -36,7 +36,20 @@
 
   const SKIN_KEYS = ['shell', 'shellMid', 'shellHi', 'leg', 'legTip', 'accent', 'glow', 'eye'];
 
+  const DESIGNS = Object.freeze({
+  "armored": "Crimson Aegis Armored Spider",
+  "ballista-spider": "Ballista Spider",
+  "crystalline": "Amethyst Crystal Spider",
+  "ghost": "Pale Wraith Ghost Spider",
+  "jumping-spider": "Velvet Jumping Spider",
+  "mechanical": "Sentinel Mechanical Spider",
+  "scorpio-7": "SCORPIO-7",
+  "stylized": "Bubblegum Stylized Robo Spider",
+  "tarantula": "Rustback Tarantula"
+});
+
   const DEFAULTS = {
+    design: 'original',
     enabled: true,
     creature: 'spider',    // 'spider' | 'octopus' | 'slime'
     mode: 'neon',          // 'neon' | '8bit'
@@ -66,5 +79,5 @@
     return SKINS[id] || SKINS.venom;
   }
 
-  root.SpiderShared = { SKINS, SKIN_KEYS, DEFAULTS, validSkin, resolveSkin, isHex };
+  root.SpiderShared = { DESIGNS, SKINS, SKIN_KEYS, DEFAULTS, validSkin, resolveSkin, isHex };
 })(typeof self !== 'undefined' ? self : this);

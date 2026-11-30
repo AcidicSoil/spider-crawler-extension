@@ -164,3 +164,17 @@ Built with Claude (via the Hermes agent). The code was written, run and tested i
 ## License
 
 MIT
+
+## Blender 2D designs
+
+Choose **Spider → Spider design** in the popup or settings. Nine bundled
+Blender designs use the original page-space crawler and independently
+articulated legs. Original restores the procedural renderer; Octopus and
+Slime are unchanged. Smooth and 8-bit rendering remain available. Design
+colors are baked into the sprites; skin colors still style the effects
+and HUD. SCORPIO-7 uses sampled claw and tail actions alongside live
+walking IK. If an atlas is unavailable, the renderer falls back to Original
+without changing the stored design.
+
+See [the integration plan](docs/2d-integration.md) for the asset format,
+source provenance and browser acceptance evidence.

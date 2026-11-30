@@ -1,0 +1,31 @@
+{
+  "result": {
+    "data": {
+      "creature": "spider",
+      "design": "crystalline",
+      "feet": "676,453,1;657,635,1;614,451,1;664,652,1;560,465,0;609,664,0;524,488,0;567,661,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "4",
+      "scale": "1.00",
+      "skin": "venom",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "1355",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "607.9",
+      "y": "558.8"
+    },
+    "pixels": 32338,
+    "size": [
+      1920,
+      1080
+    ]
+  }
+}
+

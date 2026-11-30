@@ -1,0 +1,31 @@
+{
+  "result": {
+    "size": [
+      1920,
+      1080
+    ],
+    "state": {
+      "creature": "spider",
+      "design": "ballista-spider",
+      "feet": "751,155,1;729,248,1;714,149,1;631,236,0;659,155,0;638,267,0;656,164,0;638,283,1",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "4",
+      "scale": "0.65",
+      "skin": "custom:white widow",
+      "spriteStatus": "active",
+      "state": "walk",
+      "steps": "502",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "666.6",
+      "y": "218.7"
+    },
+    "visible": 3269
+  }
+}
+

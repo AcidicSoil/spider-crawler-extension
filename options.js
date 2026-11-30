@@ -1,4 +1,4 @@
-const { DEFAULTS, SKINS, SKIN_KEYS, validSkin, resolveSkin } = self.SpiderShared;
+const { DEFAULTS, SKINS, DESIGNS = {}, SKIN_KEYS, validSkin, resolveSkin } = self.SpiderShared;
 const $ = (id) => document.getElementById(id);
 const LABELS = {
   shell: 'Shell dark', shellMid: 'Shell mid', shellHi: 'Shell highlight', leg: 'Leg',
@@ -23,6 +23,20 @@ function fillSkins() {
   for (const name of Object.keys(state.customSkins || {})) sel.add(new Option(`★ ${name}`, `custom:${name}`));
   sel.value = state.skin;
   if (sel.value !== state.skin) sel.value = 'venom';
+}
+
+function updateDesign() {
+  const id = $('design').value;
+  const active = $('creature').value === 'spider';
+  $('design').disabled = !active;
+  const preview = $('designPreview');
+  preview.hidden = !active || !Object.hasOwn(DESIGNS,id);
+  if (!preview.hidden) {
+    preview.src = 'assets/designs/' + id + '/preview.png';
+    preview.alt = DESIGNS[id] + ' top-down preview';
+  } else {
+    preview.alt = '';
+  }
 }
 
 function currentColors() {
@@ -164,6 +178,11 @@ chrome.storage.local.get(Object.assign({}, DEFAULTS, {
   loadColors();
   $('mode').value = v.mode;
   $('creature').value = v.creature;
+  $('design').innerHTML = '';
+  $('design').add(new Option('Original', 'original'));
+  for (const [id,name] of Object.entries(DESIGNS)) $('design').add(new Option(name,id));
+  $('design').value = Object.hasOwn(DESIGNS,v.design) ? v.design : 'original';
+  updateDesign();
   $('size').value = v.size; $('sizeV').textContent = `${(+v.size).toFixed(2)}x`;
   $('speed').value = v.speed; $('speedV').textContent = `${(+v.speed).toFixed(2)}x`;
   $('showHud').checked = !!v.showHud;
@@ -178,7 +197,16 @@ chrome.storage.local.get(Object.assign({}, DEFAULTS, {
 });
 
 $('mode').addEventListener('change', () => set({ mode: $('mode').value }));
-$('creature').addEventListener('change', () => set({ creature: $('creature').value }));
+$('creature').addEventListener('change', () => {
+  updateDesign();
+  set({ creature: $('creature').value });
+});
+$('design').addEventListener('change', () => {
+  const design = $('design').value;
+  if (design !== 'original' && !Object.hasOwn(DESIGNS,design)) return;
+  updateDesign();
+  set({design});
+});
 $('skin').addEventListener('change', () => { state.skin = $('skin').value; set({ skin: state.skin }); loadColors(); });
 $('size').addEventListener('input', () => { $('sizeV').textContent = `${(+$('size').value).toFixed(2)}x`; set({ size: +$('size').value }); });
 $('speed').addEventListener('input', () => { $('speedV').textContent = `${(+$('speed').value).toFixed(2)}x`; set({ speed: +$('speed').value }); });

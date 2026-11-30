@@ -1,0 +1,31 @@
+{
+  "result": {
+    "size": [
+      1920,
+      1080
+    ],
+    "state": {
+      "creature": "spider",
+      "design": "ghost",
+      "feet": "921,134,0;933,249,0;883,127,0;898,264,0;858,130,0;873,266,0;836,141,0;848,260,0",
+      "finds": "0",
+      "hunt": "all",
+      "jevCalls": "0",
+      "jevError": "",
+      "jevPerLink": "",
+      "mode": "neon",
+      "planted": "8",
+      "scale": "0.65",
+      "skin": "custom:white widow",
+      "spriteStatus": "active",
+      "state": "idle",
+      "steps": "545",
+      "trail": "0",
+      "wrapped": "0",
+      "x": "884.0",
+      "y": "196.1"
+    },
+    "visible": 4559
+  }
+}
+
