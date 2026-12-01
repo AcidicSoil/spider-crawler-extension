@@ -91,13 +91,14 @@
     </div>
     <div id="jevLocalSettings" hidden>
       <label class="field">Local endpoint
-        <input type="url" id="jevLocalUrl" placeholder="http://127.0.0.1:8800/v1" spellcheck="false" autocomplete="off">
+        <input type="url" id="jevLocalUrl" placeholder="http://127.0.0.1:8775/v1" spellcheck="false" autocomplete="off">
       </label>
       <div class="inline">
         <label class="field">Decision model
           <select id="jevLocalModel"><option value="">Choose model</option></select>
         </label>
         <button id="jevRefresh">Refresh models</button>
+        <button id="jevDroidPreset" type="button">Use Jev-Droid</button>
       </div>
       <p id="jevLocalStatus" role="status" aria-live="polite" hidden></p>
     </div>

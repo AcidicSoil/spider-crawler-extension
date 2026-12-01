@@ -159,10 +159,9 @@ test('keyless local Jev uses the exact user-selected model and System One payloa
     assert.equal(result.ok, true);
     assert.deepEqual(JSON.parse(JSON.stringify(result.probs)), [0.91, 0.12]);
     assert.equal(result.model, 'kev-0.8b');
-    assert.equal(service.requests.length, 1);
-    assert.equal(service.requests[0].path, '/v1/systemone');
-    assert.equal(service.requests[0].auth, undefined);
-    const body = JSON.parse(service.requests[0].body);
+    assert.deepEqual(service.requests.map(r=>r.path), ['/v1/models','/v1/systemone']);
+    assert.equal(service.requests[1].auth, undefined);
+    const body = JSON.parse(service.requests[1].body);
     assert.equal(body.model, 'kev-0.8b');
     assert.equal(body.questions.l0.type, 'noul');
   } finally { await service.close(); }
@@ -265,4 +264,45 @@ test('live StartLux endpoint discovers and answers actual System One decisions',
   assert.equal(result.model, model);
   assert.equal(result.probs.length, 2);
   assert.ok(result.probs.every(prob => typeof prob === 'number' && prob >= 0 && prob <= 1));
+});
+
+test('configured Droid gateway prepares the selected profile before real typed inference', async () => {
+  let ready=false;
+  const model='droid/kev';
+  const service=await serve((req,res,raw)=>{
+    res.setHeader('Content-Type','application/json');
+    if(req.url==='/v1/models')return res.end(JSON.stringify({gateway:'jev-droid',data:[{
+      id:model,status:{value:ready?'loaded':'unloaded'},architecture:{output_modalities:['decisions']},
+    }]}));
+    if(req.url==='/models/load'){
+      assert.equal(JSON.parse(raw).model,model);
+      ready=true;
+      return res.writeHead(202).end('{"status":"loading"}');
+    }
+    if(!ready)return res.writeHead(409).end('{"error":"model_not_ready"}');
+    assert.equal(JSON.parse(raw).model,model);
+    res.end(JSON.stringify({model,provider_model:'Kev-0.8B-Q8_0.gguf',answers:{
+      l0:{type:'noul',noul:.92},l1:{type:'noul',noul:.08},
+    }}));
+  });
+  try {
+    const {message}=worker({jevProvider:'local',jevLocalUrl:service.baseUrl,jevLocalModel:model});
+    const result=await message({type:'jev-test'});
+    assert.equal(result.ok,true,JSON.stringify(result));
+    assert.equal(result.providerModel,'Kev-0.8B-Q8_0.gguf');
+    assert.equal(service.requests.filter(r=>r.path==='/models/load').length,1);
+    assert.equal(service.requests.filter(r=>r.path==='/v1/systemone').length,1);
+  }finally{await service.close()}
+});
+
+for(const [label,response] of [
+  ['different model',{model:'wrong',answers:{l0:{type:'noul',noul:.9},l1:{type:'noul',noul:.1}}}],
+  ['missing answer',{model:'expected',answers:{l0:{type:'noul',noul:.9}}}],
+  ['out of range',{model:'expected',answers:{l0:{type:'noul',noul:1.2},l1:{type:'noul',noul:.1}}}],
+])test('local Test Jev rejects '+label,async()=>{
+  const service=await serve((_req,res)=>res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(response)));
+  try{
+    const result=await worker({jevProvider:'local',jevLocalUrl:service.baseUrl,jevLocalModel:'expected'}).message({type:'jev-test'});
+    assert.equal(result.ok,false,JSON.stringify(result));
+  }finally{await service.close()}
 });

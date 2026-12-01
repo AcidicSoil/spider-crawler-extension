@@ -54,7 +54,7 @@ Jev uses the System One decision protocol to classify links as relevant or unrel
 
 **Local decision models (no key):**
 
-1. Start an existing System One-compatible local model server, such as a llama.cpp router. The default server URL is `http://127.0.0.1:8800/v1`; you can enter another loopback port in **Settings → Hunt & Jev**.
+1. Start an existing System One-compatible local model server, such as a llama.cpp router. The preferred local catalog is the Jev-Droid profile gateway at `http://127.0.0.1:8775/v1`. Use **Use Jev-Droid** to discover its configured profiles. You can still explicitly enter the raw llama.cpp router at `http://127.0.0.1:8800/v1` or another loopback System One endpoint in **Settings → Hunt & Jev**. Existing saved endpoints remain unchanged.
 2. Choose **Local System One**. Discovery runs when settings open, on page focus, and every 30 seconds while visible. The extension reads `GET /v1/models` and, for llama.cpp routers, `GET /models?reload=1` to include GGUF files downloaded after router startup without restarting it. **Refresh models** does the same immediately. No model names are hardcoded.
 3. Pick **Decision model** from the discovered models. Models advertising `decisions` as an output modality appear as decision candidates. Other models, including those advertising `text`, remain selectable as **unverified** until tested. Text output does not establish or rule out decision capability. Use **Test Jev** before hunting. If a router cache refresh fails, the UI reports that its model list is stale.
 4. Press **Test Jev** to exercise the selected model, then enter **Hunt for**.

@@ -1,0 +1,55 @@
+{
+  "endpoint": "http://127.0.0.1:8775/v1",
+  "ids": [
+    {
+      "id": "droid/default",
+      "label": "Laya-Q8_0.gguf"
+    },
+    {
+      "id": "droid/julia",
+      "label": "Julia-1-Q8_0.gguf"
+    },
+    {
+      "id": "droid/kev",
+      "label": "Kev-0.8B-Q8_0.gguf"
+    },
+    {
+      "id": "droid/startlux",
+      "label": "startlux-v1-4b"
+    },
+    {
+      "id": "droid/intern",
+      "label": "intern-decision-4b"
+    },
+    {
+      "id": "droid/clef",
+      "label": "Cloudflare_clef-flash-Q4_K_S.gguf"
+    }
+  ],
+  "rows": [
+    {
+      "id": "droid/startlux",
+      "label": "startlux-v1-4b",
+      "ms": 102231,
+      "cls": "bad",
+      "text": "failed: JEV_DROID_SERVICE_FAILED",
+      "model": "droid/startlux"
+    },
+    {
+      "id": "droid/intern",
+      "label": "intern-decision-4b",
+      "ms": 53949,
+      "cls": "ok",
+      "text": "ok in 937 ms: \"Jumping spider\" yes=0.98, \"Privacy policy\" yes=0.04",
+      "model": "droid/intern"
+    },
+    {
+      "id": "droid/clef",
+      "label": "Cloudflare_clef-flash-Q4_K_S.gguf",
+      "ms": 139438,
+      "cls": "ok",
+      "text": "ok in 73 ms: \"Jumping spider\" yes=0.86, \"Privacy policy\" yes=0.01",
+      "model": "droid/clef"
+    }
+  ]
+}

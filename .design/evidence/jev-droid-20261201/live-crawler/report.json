@@ -1,0 +1,136 @@
+{
+  "runId": "mx55v1mk",
+  "reduced": false,
+  "retro": false,
+  "perf": false,
+  "lifecycle": false,
+  "record": false,
+  "crossOrigin": false,
+  "fallback": false,
+  "screenshots": false,
+  "locomotion": false,
+  "testSpeed": 2,
+  "candidate": {
+    "assets/designs-v4/armored/atlas-0.png": "38b3c36d56ddbac79e59d0fc3b238dde0e82df370725970542172e7fbb945f89",
+    "assets/designs-v4/armored/manifest.json": "8369eb4d479de6bbe306b1d2292c458a485dc240339824b684bc5dcf19297d97",
+    "assets/designs-v4/ballista-spider/atlas-0.png": "3877fe596202db9eae243f00dbda775bfe5748bdd4bc1dceb39bc270235874c8",
+    "assets/designs-v4/ballista-spider/manifest.json": "eac03cd3b41f1b85b506b3c590a39e74c0f0bca57249980f232af66fa8390976",
+    "assets/designs-v4/catalog.json": "31e96529d458fbe9300e5968eb7846e80b52d31d4b2b117e8c7f6562d0f98f89",
+    "assets/designs-v4/crystalline/atlas-0.png": "3949a445e7b9a7906c052ed657fc73d01fadb9aeaf831ebed78247929c88590c",
+    "assets/designs-v4/crystalline/manifest.json": "9aafed4493507cf254fe4f2232f31663d50035426b96b4a94966983957dfaf32",
+    "assets/designs-v4/ghost/atlas-0.png": "30f13e80edcec531df6ab914238cc9d6d13d710a1adeb14f791ab934ab58b49a",
+    "assets/designs-v4/ghost/manifest.json": "43e9481216d0f7b2d2c7a07175024ee3e09baeb57514850c1a1ad9d3fc318833",
+    "assets/designs-v4/jumping-spider/atlas-0.png": "c7aa8824b9db0e3e28153d753b55819a597983a242a416aae36dba74d25cb340",
+    "assets/designs-v4/jumping-spider/manifest.json": "dc08c7ad7551403942286f6637dcb9315d57ef0756ef1a7371c9947e16eca4f5",
+    "assets/designs-v4/mechanical/atlas-0.png": "a7e5f7e4e2f566c4058ded30676af10a19a123dc699ffcf2bbbaf0272176f0df",
+    "assets/designs-v4/mechanical/manifest.json": "1353fa0a314940a99004cc07afec962f4970e3b1f8d13135c0567d00f216eb3c",
+    "assets/designs-v4/scorpio-7/atlas-0.png": "15688a5fe5a0a38934d000b9b1dd02703c853577784e8f65fc0868800170b578",
+    "assets/designs-v4/scorpio-7/manifest.json": "a25c7c6f7f30d5eb9e0032203eed52c6d4555dcf834d8988f17dc58bc18170aa",
+    "assets/designs-v4/stylized/atlas-0.png": "278072c40722d542569a4fff30b080b424a470f8cd821822d0fab5ab6c5504f2",
+    "assets/designs-v4/stylized/manifest.json": "6e7a6603201f478ee0fa86359760a78d8e76a8fbc55352690e0553f9d9bfdfa9",
+    "assets/designs-v4/tarantula/atlas-0.png": "c3f1c4f4c3ecb960a7f04a00b7f6f5b14d72471013fdfe39f1afcf6e0f2b31f7",
+    "assets/designs-v4/tarantula/manifest.json": "1b4014e14099d47467a48e9c25465cae0f83c53f35deba93e155941d321bd194",
+    "background.js": "bb823f115237c7d0afcfba0ad4fd55da12c502d75baa52783adc921cc216f7ff",
+    "content.js": "f2d7d450307412b29ca4d3d529268117316d9acadd0ad99aa524b395263e1a27",
+    "interaction-effects.js": "e6e38672cb729bfcb1d37c48fcf157fa9b83580702c0ab3828865150a01111ed",
+    "manifest.json": "20f6d69b902867661ea69d61ccf1b904fc472605e0eac448be77ce1be7ae9308",
+    "server/app.mjs": "fcea55b4a21d19e3a9c5c7b500f66ce0e8293662ae289299980539ff5a107a97",
+    "shared.js": "5be15fa507c0cee252d35e562ac1951cc961653a196e59c682078712d163d46f",
+    "sprite-renderer.js": "6e51b4eacf3e73fb5d2094e73489e74dfa65b2da08fe2d12e2662aac7b310d93"
+  },
+  "rows": [
+    {
+      "savedRouting": {
+        "provider": "local",
+        "endpoint": "http://127.0.0.1:8775/v1",
+        "model": "droid/startlux"
+      },
+      "ui": {
+        "value": "ok in 2809 ms: \"Jumping spider\" yes=0.74, \"Privacy policy\" yes=0.37",
+        "cls": "ok",
+        "provider": "local",
+        "endpoint": "http://127.0.0.1:8775/v1",
+        "model": "droid/kev",
+        "count": 6
+      },
+      "requests": [
+        {
+          "url": "http://127.0.0.1:8775/v1/systemone",
+          "method": "POST",
+          "model": "droid/kev",
+          "questionTypes": [
+            "noul",
+            "noul"
+          ],
+          "page": "about:test",
+          "auth": false,
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:8775/v1/systemone",
+          "method": "POST",
+          "model": "droid/kev",
+          "questionTypes": [
+            "noul",
+            "noul"
+          ],
+          "page": "http://127.0.0.1:5195/",
+          "auth": false,
+          "status": 200
+        }
+      ],
+      "db": [
+        {
+          "sessionId": "5a6a8ac4-3993-4878-b2f2-c2654363628e",
+          "href": "http://127.0.0.1:5195/systemone-qa-mx55v1mk/1",
+          "kind": "wrap",
+          "text": "Privacy policy",
+          "pageUrl": "http://127.0.0.1:5195/",
+          "hunt": "spiders",
+          "source": "jev",
+          "probability": 0.4117143142101397,
+          "at": 1796157639077
+        },
+        {
+          "sessionId": "5a6a8ac4-3993-4878-b2f2-c2654363628e",
+          "href": "http://127.0.0.1:5195/systemone-qa-mx55v1mk/0",
+          "kind": "bite",
+          "text": "Jumping spider anatomy",
+          "pageUrl": "http://127.0.0.1:5195/",
+          "hunt": "spiders",
+          "source": "jev",
+          "probability": 0.6795297003750465,
+          "at": 1796157636172
+        }
+      ],
+      "status": {
+        "x": "1127.4",
+        "y": "490.2",
+        "state": "anticipate",
+        "planted": "8",
+        "steps": "93",
+        "feet": "1209,434,0;1210,545,0;1153,395,0;1154,584,0;1083,393,0;1085,588,0;1036,425,0;1037,557,0",
+        "finds": "1",
+        "wrapped": "0",
+        "mode": "neon",
+        "skin": "venom",
+        "hunt": "jev",
+        "jevCalls": "1",
+        "jevPerLink": "1337",
+        "jevError": "",
+        "scale": "1.00",
+        "creature": "spider",
+        "design": "armored",
+        "spriteStatus": "active",
+        "spriteSchema": "2",
+        "effectPhase": "anticipation",
+        "effectStyle": "crush",
+        "effectKind": "wrap",
+        "effectMaterial": "",
+        "effectContact": "",
+        "effectAnchor": "{\"x\":1164.2855390174366,\"y\":487.46290007022867}",
+        "trail": "0"
+      }
+    }
+  ]
+}

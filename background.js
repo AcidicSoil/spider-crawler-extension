@@ -13,7 +13,7 @@ const PROVIDERS = {
 const TIMEOUT_MS = 8000;
 const LOCAL_TIMEOUT_MS = 30000;
 const MAX_LINKS = 24;
-const DEFAULT_LOCAL_URL = 'http://127.0.0.1:8800/v1';
+const DEFAULT_LOCAL_URL = 'http://127.0.0.1:8775/v1';
 
 // A configured port is allowed; arbitrary origins and paths are not.
 function localApiBase(value) {
@@ -59,21 +59,73 @@ async function discoverLocalModels(baseUrl) {
       } catch { stale = true; /* retain cached inventory */ }
     }
     const models = [];
+    const labels = {};
     const unverifiedModels = [];
     const seen = new Set();
     for (const model of nativeList ? data.models : data.data) {
       const id = nativeList ? model?.name : model?.id;
       if (typeof id !== 'string' || !id || id.length > 256 || seen.has(id)) continue;
       seen.add(id);
+      if (typeof model.display_name === 'string') labels[id] = model.display_name.slice(0, 160);
       const modalities = model.architecture?.output_modalities;
       // Text describes the output format, not whether this model can make decisions.
       if (nativeList || Array.isArray(modalities) && modalities.includes('decisions')) models.push(id);
       else unverifiedModels.push(id);
     }
-    return { ok: true, models, unverifiedModels, stale };
+    return { ok: true, models, unverifiedModels, stale, labels };
   } catch {
     return { ok: false, error: 'local_unavailable' };
   }
+}
+
+const MODEL_READY_MS = 240000;
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function localInventory(base) {
+  try {
+    const res = await fetch(base + '/models', { cache: 'no-store', redirect: 'error',
+      signal: AbortSignal.timeout(5000) });
+    const data = res.ok ? await res.json() : null;
+    return Array.isArray(data?.data) ? data : null;
+  } catch { return null; }
+}
+
+// The existing loopback router owns model loading. A bounded, separate
+// preparation phase keeps individual worker fetches below Chrome's deadline.
+async function prepareLocalModel(base, model, force = false) {
+  const inventory = await localInventory(base);
+  const gateway = inventory?.gateway === 'jev-droid';
+  let card = inventory?.data.find(item => item.id === model);
+  if (!card?.status || (!gateway &&
+      !card.architecture?.output_modalities?.includes('decisions'))) return { ok: true };
+  let state = card.status.value;
+  if (!force && ['loaded', 'sleeping'].includes(state)) return { ok: true, gateway };
+  const deadline = Date.now() + MODEL_READY_MS;
+  if (state !== 'loading') {
+    try {
+      const load = await fetch(new URL('/models/load', base), {
+        method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model }), signal: AbortSignal.timeout(10000),
+      });
+      if (!load.ok) return { ok: false, error: 'model_load_http_' + load.status };
+    } catch (error) {
+      // Native router requests may outlive the caller's short HTTP deadline.
+      // Poll actual state instead of submitting a second load.
+      if (error?.name !== 'TimeoutError' && error?.name !== 'AbortError') {
+        return { ok: false, error: 'model_load_unavailable' };
+      }
+    }
+  }
+  while (Date.now() < deadline) {
+    card = (await localInventory(base))?.data.find(item => item.id === model);
+    state = card?.status?.value;
+    if (['loaded', 'sleeping'].includes(state)) return { ok: true, gateway };
+    if (state === 'failed' || card?.status?.failed) {
+      return { ok: false, error: card.status.error || 'model_load_failed' };
+    }
+    await delay(1000);
+  }
+  return { ok: false, error: 'model_readiness_timeout' };
 }
 
 function buildRequest(hunt, page, links, model) {
@@ -126,11 +178,19 @@ async function judge({ hunt, page, links }) {
     headers['HTTP-Referer'] = 'https://github.com/AlungranPJ/spider-crawler-extension';
     headers['X-Title'] = 'Spider Crawler';
   }
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), local ? LOCAL_TIMEOUT_MS : TIMEOUT_MS);
+  const base = local ? localApiBase(cfg.jevLocalUrl) : null;
+  let preparation = local ? await prepareLocalModel(base, prov.model) : { ok: true };
+  if (!preparation.ok) return preparation;
   const t0 = performance.now();
+  const request = () => fetch(prov.url, { method: 'POST', headers, body: JSON.stringify(body),
+    redirect: 'error', signal: AbortSignal.timeout(local ? LOCAL_TIMEOUT_MS : TIMEOUT_MS) });
   try {
-    const res = await fetch(prov.url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl.signal });
+    let res = await request();
+    if (local && preparation.gateway && res.status === 409) {
+      preparation = await prepareLocalModel(base, prov.model, true);
+      if (!preparation.ok) return preparation;
+      res = await request();
+    }
     const latency = Math.round(performance.now() - t0);
     if (res.status === 401 || res.status === 403) return { ok: false, error: 'auth_failed' };
     if (res.status === 429) return { ok: false, error: 'rate_limited' };
@@ -138,18 +198,21 @@ async function judge({ hunt, page, links }) {
     const data = await res.json();
     const answers = data && data.answers;
     if (!answers || typeof answers !== 'object') return { ok: false, error: 'malformed' };
+    if (local && data.model !== prov.model) return { ok: false, error: 'model_mismatch' };
     const n = Math.min(links.length, MAX_LINKS);
     const probs = [];
     for (let i = 0; i < n; i++) {
       const a = answers[`l${i}`];
+      if (local && (a?.type !== 'noul' || !Number.isFinite(a.noul) || a.noul < 0 || a.noul > 1)) {
+        return { ok: false, error: 'invalid_decision_response' };
+      }
       const p = a && typeof a.noul === 'number' && isFinite(a.noul) ? Math.max(0, Math.min(1, a.noul)) : null;
       probs.push(p);
     }
-    return { ok: true, probs, latency, perLink: n ? Math.round(latency / n) : latency, model: data.model || prov.model };
+    return { ok: true, probs, latency, perLink: n ? Math.round(latency / n) : latency,
+      model: data.model || prov.model, ...(data.provider_model ? { providerModel: data.provider_model } : {}) };
   } catch (e) {
-    return { ok: false, error: e && e.name === 'AbortError' ? 'timeout' : 'network' };
-  } finally {
-    clearTimeout(timer);
+    return { ok: false, error: ['AbortError', 'TimeoutError'].includes(e?.name) ? 'timeout' : 'network' };
   }
 }
 

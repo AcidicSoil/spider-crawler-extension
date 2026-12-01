@@ -1,0 +1,163 @@
+{
+  "endpoint": "http://127.0.0.1:8800/v1",
+  "ids": [
+    {
+      "id": "bartowski/Cloudflare_clef-flash-GGUF:Q4_K_S",
+      "label": "bartowski/Cloudflare_clef-flash-GGUF:Q4_K_S"
+    },
+    {
+      "id": "clef-flash",
+      "label": "clef-flash"
+    },
+    {
+      "id": "ggml-org--Kev-0.8B-GGUF",
+      "label": "ggml-org--Kev-0.8B-GGUF"
+    },
+    {
+      "id": "ggml-org/Julia-1-GGUF:Q8_0",
+      "label": "ggml-org/Julia-1-GGUF:Q8_0"
+    },
+    {
+      "id": "LiquidAI/LFM2-1.2B-Tool-GGUF:Q8_0",
+      "label": "LiquidAI/LFM2-1.2B-Tool-GGUF:Q8_0 (unverified — test Jev)"
+    },
+    {
+      "id": "bartowski/Spark-X2.6-4B-GGUF:Q4_K_S",
+      "label": "bartowski/Spark-X2.6-4B-GGUF:Q4_K_S (unverified — test Jev)"
+    },
+    {
+      "id": "bombdefuser-124/Intern-Decision-4B-GGUF:FIXED",
+      "label": "bombdefuser-124/Intern-Decision-4B-GGUF:FIXED (unverified — test Jev)"
+    },
+    {
+      "id": "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF:F16",
+      "label": "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF:F16 (unverified — test Jev)"
+    },
+    {
+      "id": "mradermacher/Qwen3-VL-Embedding-2B-GGUF:Q5_K_S",
+      "label": "mradermacher/Qwen3-VL-Embedding-2B-GGUF:Q5_K_S (unverified — test Jev)"
+    },
+    {
+      "id": "mradermacher/StartLux-Decision-v1-4B-GGUF:Q4_K_S",
+      "label": "mradermacher/StartLux-Decision-v1-4B-GGUF:Q4_K_S (unverified — test Jev)"
+    },
+    {
+      "id": "tomtia/Intern-Decision-4B-GGUF:Q4_K_M",
+      "label": "tomtia/Intern-Decision-4B-GGUF:Q4_K_M (unverified — test Jev)"
+    },
+    {
+      "id": "unsloth/Qwen3.5-4B-GGUF:Q4_K_XL",
+      "label": "unsloth/Qwen3.5-4B-GGUF:Q4_K_XL (unverified — test Jev)"
+    },
+    {
+      "id": "unsloth/Qwen3.5-9B-MTP-GGUF:Q4_K_S",
+      "label": "unsloth/Qwen3.5-9B-MTP-GGUF:Q4_K_S (unverified — test Jev)"
+    }
+  ],
+  "rows": [
+    {
+      "id": "bartowski/Cloudflare_clef-flash-GGUF:Q4_K_S",
+      "label": "bartowski/Cloudflare_clef-flash-GGUF:Q4_K_S",
+      "ms": 29337,
+      "cls": "bad",
+      "text": "failed: timeout",
+      "model": "bartowski/Cloudflare_clef-flash-GGUF:Q4_K_S"
+    },
+    {
+      "id": "clef-flash",
+      "label": "clef-flash",
+      "ms": 1309,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "clef-flash"
+    },
+    {
+      "id": "ggml-org--Kev-0.8B-GGUF",
+      "label": "ggml-org--Kev-0.8B-GGUF",
+      "ms": 354,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "ggml-org--Kev-0.8B-GGUF"
+    },
+    {
+      "id": "ggml-org/Julia-1-GGUF:Q8_0",
+      "label": "ggml-org/Julia-1-GGUF:Q8_0",
+      "ms": 580,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "ggml-org/Julia-1-GGUF:Q8_0"
+    },
+    {
+      "id": "LiquidAI/LFM2-1.2B-Tool-GGUF:Q8_0",
+      "label": "LiquidAI/LFM2-1.2B-Tool-GGUF:Q8_0 (unverified — test Jev)",
+      "ms": 594,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "LiquidAI/LFM2-1.2B-Tool-GGUF:Q8_0"
+    },
+    {
+      "id": "bartowski/Spark-X2.6-4B-GGUF:Q4_K_S",
+      "label": "bartowski/Spark-X2.6-4B-GGUF:Q4_K_S (unverified — test Jev)",
+      "ms": 276,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "bartowski/Spark-X2.6-4B-GGUF:Q4_K_S"
+    },
+    {
+      "id": "bombdefuser-124/Intern-Decision-4B-GGUF:FIXED",
+      "label": "bombdefuser-124/Intern-Decision-4B-GGUF:FIXED (unverified — test Jev)",
+      "ms": 298,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "bombdefuser-124/Intern-Decision-4B-GGUF:FIXED"
+    },
+    {
+      "id": "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF:F16",
+      "label": "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF:F16 (unverified — test Jev)",
+      "ms": 598,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF:F16"
+    },
+    {
+      "id": "mradermacher/Qwen3-VL-Embedding-2B-GGUF:Q5_K_S",
+      "label": "mradermacher/Qwen3-VL-Embedding-2B-GGUF:Q5_K_S (unverified — test Jev)",
+      "ms": 1663,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "mradermacher/Qwen3-VL-Embedding-2B-GGUF:Q5_K_S"
+    },
+    {
+      "id": "mradermacher/StartLux-Decision-v1-4B-GGUF:Q4_K_S",
+      "label": "mradermacher/StartLux-Decision-v1-4B-GGUF:Q4_K_S (unverified — test Jev)",
+      "ms": 640,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "mradermacher/StartLux-Decision-v1-4B-GGUF:Q4_K_S"
+    },
+    {
+      "id": "tomtia/Intern-Decision-4B-GGUF:Q4_K_M",
+      "label": "tomtia/Intern-Decision-4B-GGUF:Q4_K_M (unverified — test Jev)",
+      "ms": 671,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "tomtia/Intern-Decision-4B-GGUF:Q4_K_M"
+    },
+    {
+      "id": "unsloth/Qwen3.5-4B-GGUF:Q4_K_XL",
+      "label": "unsloth/Qwen3.5-4B-GGUF:Q4_K_XL (unverified — test Jev)",
+      "ms": 419,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "unsloth/Qwen3.5-4B-GGUF:Q4_K_XL"
+    },
+    {
+      "id": "unsloth/Qwen3.5-9B-MTP-GGUF:Q4_K_S",
+      "label": "unsloth/Qwen3.5-9B-MTP-GGUF:Q4_K_S (unverified — test Jev)",
+      "ms": 1036,
+      "cls": "bad",
+      "text": "failed: http_400",
+      "model": "unsloth/Qwen3.5-9B-MTP-GGUF:Q4_K_S"
+    }
+  ]
+}

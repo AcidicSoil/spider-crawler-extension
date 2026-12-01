@@ -86,9 +86,10 @@ function renderKeyState(v) {
   $('keyState').className = v.jevKeySet ? 'ok' : '';
 }
 
-const DEFAULT_LOCAL_URL = 'http://127.0.0.1:8800/v1';
+const DEFAULT_LOCAL_URL = 'http://127.0.0.1:8775/v1';
 let discoveryVersion = 0;
 let detectedModels = [];
+let modelLabels = {};
 let unverifiedModels = [];
 
 function localStatus(message) {
@@ -101,7 +102,7 @@ function renderLocalModels() {
   const selected = state.jevLocalModel || '';
   select.innerHTML = '';
   select.add(new Option('Choose model', ''));
-  for (const id of detectedModels) select.add(new Option(id, id));
+  for (const id of detectedModels) select.add(new Option(modelLabels[id] || id, id));
   for (const id of unverifiedModels) select.add(new Option(`${id} (unverified — test Jev)`, id));
   if (selected && !detectedModels.includes(selected) &&
       !unverifiedModels.includes(selected)) {
@@ -137,6 +138,7 @@ async function refreshLocalModels() {
     set({ jevLocalUrl: url, jevLocalModel: '' });
   }
   detectedModels = result.models;
+  modelLabels = result.labels || {};
   unverifiedModels = (result.unverifiedModels || [])
     .filter(id => !detectedModels.includes(id));
   renderLocalModels();
@@ -152,7 +154,7 @@ async function refreshLocalModels() {
 
 function autoRefreshLocalModels() {
   if (!state || $('jevProvider').value !== 'local' || document.visibilityState === 'hidden' ||
-      $('jevRefresh').disabled) return;
+      $('jevRefresh').disabled || $('testKey').disabled) return;
   void refreshLocalModels();
 }
 
@@ -219,6 +221,10 @@ $('jevProvider').addEventListener('change', () => {
   updateProviderUI();
 });
 $('jevRefresh').addEventListener('click', () => { void refreshLocalModels(); });
+$('jevDroidPreset').addEventListener('click', () => {
+  $('jevLocalUrl').value = DEFAULT_LOCAL_URL;
+  void refreshLocalModels();
+});
 $('jevLocalModel').addEventListener('change', () => {
   state.jevLocalModel = $('jevLocalModel').value;
   set({ jevLocalModel: state.jevLocalModel });
@@ -279,9 +285,18 @@ $('clearKey').addEventListener('click', () => {
   });
 });
 $('testKey').addEventListener('click', () => {
-  $('testOut').textContent = 'asking Jev…';
+  if ($('testKey').disabled) return;
+  const selection = JSON.stringify([$('jevProvider').value, $('jevLocalUrl').value, $('jevLocalModel').value]);
+  $('testKey').disabled = true;
+  $('testOut').textContent = 'Preparing model and testing…';
   $('testOut').className = 'note';
   chrome.runtime.sendMessage({ type: 'jev-test' }, (r) => {
+    $('testKey').disabled = false;
+    if (selection !== JSON.stringify([$('jevProvider').value, $('jevLocalUrl').value, $('jevLocalModel').value])) {
+      $('testOut').textContent = 'Selection changed · test again';
+      $('testOut').className = 'note';
+      return;
+    }
     if (!r || !r.ok) {
       $('testOut').textContent = `failed: ${(r && r.error) || chrome.runtime.lastError?.message || 'no reply'}`;
       $('testOut').className = 'bad';

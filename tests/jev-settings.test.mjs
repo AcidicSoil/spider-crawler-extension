@@ -69,7 +69,7 @@ test('auto-detects local decision models without selecting the first result', as
   await settle();
   assert.equal(ui.element('jevKeySection').hidden, true);
   assert.equal(ui.element('jevLocalSettings').hidden, false);
-  assert.deepEqual(JSON.parse(JSON.stringify(ui.messages[0])), { type: 'jev-models', baseUrl: 'http://127.0.0.1:8800/v1' });
+  assert.deepEqual(JSON.parse(JSON.stringify(ui.messages[0])), { type: 'jev-models', baseUrl: 'http://127.0.0.1:8775/v1' });
   assert.deepEqual(ui.element('jevLocalModel').options.map(option => option.value), ['', 'laya', 'kev-0.8b']);
   assert.equal(ui.element('jevLocalModel').value, '');
   assert.equal(ui.state.jevLocalModel || '', '');
@@ -214,4 +214,16 @@ test('selected unverified model remains unique and testable', async () => {
   assert.equal(options.length, 1);
   assert.equal(options[0].disabled, undefined);
   assert.equal(ui.element('jevLocalModel').value, 'local-alias');
+});
+
+test('Jev-Droid preset switches to the shared configured profile catalog', async () => {
+  const ui=settings({jevProvider:'local',jevLocalUrl:'http://127.0.0.1:8800/v1',jevLocalModel:'kev-0.8b'});
+  await settle();
+  ui.changeDiscovery({ok:true,models:['droid/kev'],labels:{'droid/kev':'Kev-0.8B-Q8_0.gguf'}});
+  await ui.element('jevDroidPreset').click();
+  await settle();
+  assert.equal(ui.state.jevLocalUrl,'http://127.0.0.1:8775/v1');
+  assert.equal(ui.state.jevLocalModel,'');
+  assert.deepEqual(ui.element('jevLocalModel').options.map(o=>o.value),['','droid/kev']);
+  assert.equal(ui.element('jevLocalModel').options[1].text,'Kev-0.8B-Q8_0.gguf');
 });
