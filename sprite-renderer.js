@@ -228,7 +228,7 @@
     for (const layer of data.draw_order) {
       const elapsed=sp.state==='collect' && sp.silk
         ? Math.min(1999, Math.max(0, (now-sp.silk.start)/(sp.waitUntil-sp.silk.start)*2000))
-        : now;
+        : (sp.motionMs ?? now);
       const name=motion?.layers?.[layer] || (limbs[layer] && data.schema_version===2
         ? poseSprite(data,layer,Math.hypot(limbs[layer][1].x-limbs[layer][0].x,limbs[layer][1].y-limbs[layer][0].y),scale)
         : frameFor(data,layer,sp.effectReduced?'idle':sp.state,sp.effectReduced?0:elapsed,sp.collectKind));

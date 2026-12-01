@@ -69,3 +69,35 @@ Failed R2 runs remain preserved: mx4eflg5 (capture stall), mx4el2bh and
 mx4eqitq (unexpected scale changes). The passing runs use an inert options
 controller and a dedicated disposable QA profile. The original profile
 configuration was restored. Test/lint/build output is in r2-validation.log.
+
+## Locomotion speed synchronization
+
+The speed control now retimes the entire locomotion simulation rather than
+changing translation, swing duration, and appendage playback independently.
+A single accumulated, scaled delta drives body translation, turning, IK
+swing progression and secondary motion. The existing reach constraints,
+stance thresholds, anatomy and atlas sources remain unchanged. The
+follow-target interpolation uses a time-based coefficient. Reduced motion
+applies its existing 0.6 multiplier to the whole gait.
+
+```mermaid
+stateDiagram-v2
+    Idle --> Walk: target assigned
+    Walk --> Walk: speed adjustment / retain pose and phase
+    Walk --> Anticipate: target and stance aligned
+    Anticipate --> Collect: native contact
+    Collect --> Idle: settle or next target
+    Anticipate --> Idle: invalid target
+```
+
+Contact and host-page effect deadlines intentionally remain on real time.
+No native action or mesh is re-baked just to change playback rate.
+
+At 0.5x / 1x / 2x the nominal swing durations are 240 / 120 / 60 ms.
+All nine R2 variants passed 27 live speed cases; report
+`.design/evidence/v4-completion/mx4govhh/report.json` records RAF timestamps,
+actual foot phases, body positions and candidate hashes. The regression
+tests also exercise a mid-stride rate change and reduced-motion timing.
+Prior release browser reports belong to the previous candidate and cannot
+be reused to certify the updated runtime. Native acceptance, strict
+performance and production promotion remain outstanding.

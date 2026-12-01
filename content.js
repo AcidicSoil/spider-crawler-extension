@@ -177,7 +177,7 @@
       vx: 0, vy: 0, speed: 0, scale, R, legs, kindOf: kind,
       tx: x, ty: y, target: null, kind: null,
       state: 'idle', waitUntil: performance.now() + 400,
-      bob: 0, silk: null, stepsTaken: 0,
+      bob: 0, motionMs: prev?.motionMs ?? 0, silk: null, stepsTaken: 0,
       hop: 0, squash: 0, trail: [], lastDrop: null,
     };
     if (prev && prev.target) prev.target.el.classList.remove('__spider_hit');
@@ -758,11 +758,11 @@
     sp.h += clamp(diff, -TURN_RATE * dt, TURN_RATE * dt);
     const approach = clamp(dist / 70, 0.25, 1);
     const align = Math.max(0.3, Math.cos(diff));
-    const speed = BASE_SPEED * clamp(+cfg.speed || 1, 0.5, 2) * (REDUCED ? 0.6 : 1);
+    const speed = BASE_SPEED;
     let hopF = 1;
     if (slime) {
       // hop: surge forward on the up-beat, squash on landing
-      sp.hop += dt * 7.5 * Math.sqrt(clamp(+cfg.speed || 1, 0.5, 2));
+      sp.hop += dt * 7.5;
       const s = Math.sin(sp.hop);
       hopF = 0.15 + 1.25 * Math.max(0, s);
       sp.squash = 0.22 * s;
@@ -810,8 +810,9 @@
     const moving = sp.speed > 5;
     const bounded = spriteAsset?.data.schema_version === 2;
     const thresh = sp.contactAligning ? .25 : sp.R * (moving ? 0.30 : 0.09);
-    const stepDur = STEP_DUR / Math.sqrt(clamp(+cfg.speed || 1, 0.5, 2));
+    const stepDur = STEP_DUR;
     const lead = stepDur * 1.7;
+    const follow = 1 - Math.pow(.75, dt * 60);
     const steppingGroup = [false, false];
     for (const leg of sp.legs) if (leg.stepping) steppingGroup[leg.group] = true;
 
@@ -820,8 +821,8 @@
       const ideal = { x: rw.x + (moving ? sp.vx * lead : 0), y: rw.y + (moving ? sp.vy * lead : 0) };
       if (leg.stepping) {
         leg.t += dt / stepDur;
-        leg.to.x = lerp(leg.to.x, ideal.x, 0.25);
-        leg.to.y = lerp(leg.to.y, ideal.y, 0.25);
+        leg.to.x = lerp(leg.to.x, ideal.x, follow);
+        leg.to.y = lerp(leg.to.y, ideal.y, follow);
         const k = ease(Math.min(1, leg.t));
         leg.foot.x = lerp(leg.from.x, leg.to.x, k);
         leg.foot.y = lerp(leg.from.y, leg.to.y, k);
@@ -1407,11 +1408,11 @@
     if (kind === 'slime') drawTrail(g, r8);
     const motion=interactionMotion(now);
     drawFx(g, now, dt, r8, motion);
-    if (kind === 'slime') { drawSlime(g, now, r8); return; }
+    if (kind === 'slime') { drawSlime(g, sp.motionMs, r8); return; }
     const order = sp.legs.slice().sort((a, b) => b.i - a.i);
     if (kind === 'octopus') {
-      for (const leg of order) drawArm(g, leg, now, r8);
-      drawOctoBody(g, now, r8);
+      for (const leg of order) drawArm(g, leg, sp.motionMs, r8);
+      drawOctoBody(g, sp.motionMs, r8);
       return;
     }
     if (spriteAsset) {
@@ -1425,7 +1426,7 @@
       return;
     }
     for (const leg of order) drawLeg(g, leg, r8);
-    drawBody(g, now, r8);
+    drawBody(g, sp.motionMs, r8);
   }
 
   function render(now, dt) {
@@ -1506,8 +1507,12 @@
     lastTs = ts;
     const now = performance.now();
     compensateScroll();
-    moveBody(dt, now);
-    updateLegs(dt);
+    // One locomotion clock. Velocity and stride lead are in simulation units;
+    // changing playback rate never re-times a foot independently of the body.
+    const motionDt = dt * clamp(+cfg.speed || 1, 0.5, 2) * (REDUCED ? 0.6 : 1);
+    sp.motionMs += motionDt * 1000;
+    moveBody(motionDt, now);
+    updateLegs(motionDt);
     render(now, dt);
     if (++frame % 6 === 0) exposeDebug();
   }

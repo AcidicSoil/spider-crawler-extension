@@ -18,6 +18,9 @@ const record=requested.includes('--record');
 const screenshots=requested.includes('--screenshots');
 const crossOrigin=requested.includes('--cross-origin');
 const fallback=requested.includes('--fallback');
+const locomotion=requested.includes('--locomotion');
+const testSpeed=Number(requested.find(v=>v.startsWith('--speed='))?.slice(8)??2);
+assert.ok(testSpeed>=.5&&testSpeed<=2,'valid fixture speed');
 const files=['content.js','sprite-renderer.js','interaction-effects.js','manifest.json','background.js','shared.js','server/app.mjs','assets/designs-v4/catalog.json',
   ...designs.flatMap(id=>['manifest.json','atlas-0.png'].map(f=>'assets/designs-v4/'+id+'/'+f))].sort();
 const candidate=Object.fromEntries(files.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
@@ -63,7 +66,7 @@ const page=await connect(pages[0].webSocketDebuggerUrl);
 let option,opened,prior,priorLog,priorActivation,tabId,extension;
 const keys=['design','creature','mode','useJev','hunt','enabled','size','speed','wrapRejects'];
 const rows=[];
-async function save(){writeFileSync(out+'/report.json',JSON.stringify({runId,reduced,retro,perf,lifecycle,record,crossOrigin,fallback,screenshots,candidate,rows},null,2))}
+async function save(){writeFileSync(out+'/report.json',JSON.stringify({runId,reduced,retro,perf,lifecycle,record,crossOrigin,fallback,screenshots,locomotion,testSpeed,candidate,rows},null,2))}
 try{
   await browser.send('Target.activateTarget',{targetId:pages[0].id});
   await page.send('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
@@ -128,6 +131,10 @@ try{
       p.source=asset.data.source_sha256;
       if(!p.scales.includes(sp.scale))p.scales.push(sp.scale);
       p.contactParts=asset.data.interaction_motion?.contact_parts;
+      if(p.gait&&sp.state==='walk'&&!motion){
+        p.gait.push({now,ts:p.lastRaf,ms:sp.motionMs,x:sp.x,y:sp.y,h:sp.h,speed:sp.speed,
+          steps:sp.stepsTaken,legs:sp.legs.map(l=>({t:l.t,stepping:l.stepping,x:l.foot.x,y:l.foot.y}))});
+      }
       if(motion&&!p.perf){p.renderPose=motion;p.renderScale=sp.R/Math.max(...Object.values(asset.data.legs).map(l=>Math.hypot(...l.foot)));p.renderSp={x:sp.x,y:sp.y,h:sp.h,R:sp.R};}
       if(motion&&!p.perf){
         const scale=sp.R/Math.max(...Object.values(asset.data.legs).map(l=>Math.hypot(...l.foot)));
@@ -209,11 +216,70 @@ try{
     })()`);
   }
   const resetProbe=scenario=>iso('self.__v4probe='+JSON.stringify({actions:{},intervals:[],rafIntervals:[],effectIntervals:[],draws:0,segments:0,worstResidual:0,scales:[],scenario,triggered:false,perf}));
-  const settings=design=>({design,creature:'spider',mode:retro?'8bit':'neon',useJev:false,hunt:'matchtoken',enabled:true,size:1,speed:2,wrapRejects:true});
+  const settings=design=>({design,creature:'spider',mode:retro?'8bit':'neon',useJev:false,hunt:'matchtoken',enabled:true,size:1,speed:testSpeed,wrapRejects:true});
   const setSettings=design=>optEval('chrome.storage.local.set('+JSON.stringify(settings(design))+')');
   const records=async expected=>(await fetch(pageUrl+'api/results').then(r=>r.json())).actions.filter(a=>expected.some(e=>e.href===a.href));
   const percentile=values=>values.slice().sort((a,b)=>a-b)[Math.ceil(values.length*.95)-1];
-  if(fallback){
+  if(locomotion){
+    for(const design of (selected.length?selected:designs)){
+      for(const rate of [.5,1,2]){
+        await activate(false);
+        await fixtures(design,'locomotion-'+rate);
+        await pageEval('(()=>{const a=document.querySelector("nav a");a.style.left="40px";a.style.top="40px";return true})()');
+        await resetProbe('locomotion');
+        await iso('self.__v4probe.gait=[]');
+        await optEval('chrome.storage.local.set('+JSON.stringify({...settings(design),speed:rate})+')');
+        await activate(true);
+        await waitFor(()=>iso('self.__v4probe.gait.length>0'));
+        if(record)await pageEval(`(()=>{
+          const canvas=document.querySelector("#__spider_root").shadowRoot.querySelector("canvas");
+          const stream=canvas.captureStream(30),chunks=[];
+          const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8'});
+          window.__v4video={recorder,stream,chunks};
+          recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+          recorder.start(500);return true;
+        })()`);
+        await waitFor(()=>iso('(()=>{const a=self.__v4probe.gait;return a.length>=8&&a.at(-1).ms-a[0].ms>=700})()'),20000);
+        const samples=await iso('self.__v4probe.gait');
+        if(record){
+          const video=await pageEval(`new Promise((resolve,reject)=>{
+            const {recorder,stream,chunks}=window.__v4video;
+            recorder.onstop=()=>{
+              stream.getTracks().forEach(t=>t.stop());
+              const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;
+              reader.readAsDataURL(new Blob(chunks,{type:'video/webm'}));delete window.__v4video;
+            };recorder.stop();
+          })`);
+          writeFileSync(out+'/'+design+'-'+rate+'.webm',Buffer.from(video,'base64'));
+        }
+        await activate(false);
+        const phaseRates=[],clockRates=[],motionSpeeds=[],frameGaps=[];
+        for(let i=1;i<samples.length;i++){
+          const a=samples[i-1],b=samples[i],ms=b.ms-a.ms,dt=b.ts-a.ts;
+          assert.ok(Number.isFinite(ms)&&ms>=0,'live motion clock');
+          if(dt>0)frameGaps.push(dt);
+          if(dt>0&&ms>0){
+            clockRates.push(ms/Math.min(50,dt));
+            motionSpeeds.push(Math.hypot(b.x-a.x,b.y-a.y)*1000/dt);
+          }
+          for(let j=0;j<a.legs.length;j++){
+            const l=a.legs[j],r=b.legs[j];
+            if(!l.stepping||!r.stepping||r.t<=l.t)continue;
+            assert.ok(Math.abs(r.t-l.t-ms/120)<1e-6,'step phase must match shared clock');
+            if(dt>0)phaseRates.push((r.t-l.t)*1000/Math.min(50,dt));
+          }
+        }
+        const median=a=>a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)];
+        const row={design,rate,samples,clockRate:median(clockRates),phaseRate:median(phaseRates),
+          medianTravelSpeed:median(motionSpeeds),phaseSamples:phaseRates.length,frameGaps};
+        rows.push(row);await save();
+        console.log(design,rate,'clock',row.clockRate,'swing phase/s',row.phaseRate,'travel px/s',row.medianTravelSpeed,'phase samples',phaseRates.length);
+        assert.ok(phaseRates.length>=5,'insufficient swing phase evidence');
+        assert.ok(Math.abs(row.clockRate/rate-1)<.15,'clock speed mismatch');
+        assert.ok(Math.abs(row.phaseRate/(rate/.12)-1)<.15,'leg speed mismatch');
+      }
+    }
+  }else if(fallback){
     const design='armored';
     await activate(false);
     const expected=await fixtures(design,'fallback');
@@ -326,6 +392,7 @@ try{
     const ordered=probe.intervals.slice().sort((a,b)=>a-b);
     const p95=ordered[Math.ceil(ordered.length*.95)-1];
     const row={design,probe,db,captured:[...captured],p95,rafP95:percentile(probe.rafIntervals),effectP95:percentile(probe.effectIntervals),unchanged:JSON.stringify(actual)===JSON.stringify(expected),stopped:!(await state())};
+    if(!row.unchanged)row.hostDifference={expected,actual};
     rows.push(row);await save();
     console.log(design,'contacts',Object.values(probe.actions).map(a=>[a.material,a.contacts,a.gap,a.imagePixels]),'p95',p95,'intervals',ordered.length,'residual',probe.worstResidual,'db',db.length,'unchanged',row.unchanged,'rafP95',row.rafP95,'effectP95',row.effectP95,'effect intervals',probe.effectIntervals.length);
     assert.equal(db.length,expected.length);
