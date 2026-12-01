@@ -58,3 +58,8 @@ reflow scenarios, 8-bit effect review, final motion recording, animated
 contact geometry and sustained performance remain to verify.
 No canonical asset edits or promotion. Existing uncommitted V4 changes
 preserved. Repowise unindexed, deslop no TypeScript workspace.
+
+
+### R2 candidate status (2026-12-01)
+
+Exact native R2 masters and atlases are integrated; animated SCORPIO wrap uses the stinger, reduced motion uses the claw. Browser contact/material/lifecycle/fallback checks pass. See v4-definition-of-done.md and the completion evidence index for the remaining continuous native acceptance and strict performance blockers. No production promotion.

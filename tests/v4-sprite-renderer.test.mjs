@@ -112,3 +112,21 @@ test('interaction playback shares native root, contact vertex and appendage fram
     }
   }
 });
+
+test('SCORPIO uses the rendered stinger vertex for animated wrap, claw for reduced motion',()=>{
+  const {contactVertex,interactionPose}=self.SpiderSprites;
+  const data=read('scorpio-7/manifest.json');
+  assert.equal(data.interaction_motion.contact_parts.wrap,'stinger');
+  const strike=interactionPose(data,'wrap',.5);
+  assert.deepEqual(contactVertex(data,'wrap',strike,false),strike.stinger);
+  assert.ok(strike.stinger[0]>data.projection.pixels_per_unit);
+  const rest=interactionPose(data,'wrap',0);
+  assert.deepEqual(contactVertex(data,'wrap',rest,true),rest.front);
+  assert.deepEqual(contactVertex(data,'bite',interactionPose(data,'bite',.5),false),interactionPose(data,'bite',.5).front);
+  const other=read('armored/manifest.json');
+  const pose=interactionPose(other,'wrap',.5);
+  assert.deepEqual(contactVertex(other,'wrap',pose,false),pose.front);
+  const invalid=structuredClone(data);
+  invalid.interaction_motion.contact_parts.wrap='rear';
+  assert.throws(()=>validate(invalid,'scorpio-7'));
+});

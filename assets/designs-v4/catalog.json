@@ -7,23 +7,23 @@
       "preview": "armored/preview.png",
       "sprites": 35,
       "atlas_pages": 1,
-      "bytes": 181876
+      "bytes": 182665
     },
     {
       "id": "jumping-spider",
       "manifest": "jumping-spider/manifest.json",
       "preview": "jumping-spider/preview.png",
-      "sprites": 59,
+      "sprites": 47,
       "atlas_pages": 1,
-      "bytes": 560053
+      "bytes": 461890
     },
     {
       "id": "tarantula",
       "manifest": "tarantula/manifest.json",
       "preview": "tarantula/preview.png",
-      "sprites": 35,
+      "sprites": 31,
       "atlas_pages": 1,
-      "bytes": 537421
+      "bytes": 475313
     },
     {
       "id": "ballista-spider",
@@ -31,47 +31,47 @@
       "preview": "ballista-spider/preview.png",
       "sprites": 33,
       "atlas_pages": 1,
-      "bytes": 123975
+      "bytes": 123824
     },
     {
       "id": "mechanical",
       "manifest": "mechanical/manifest.json",
       "preview": "mechanical/preview.png",
-      "sprites": 49,
+      "sprites": 39,
       "atlas_pages": 1,
-      "bytes": 346175
+      "bytes": 301485
     },
     {
       "id": "stylized",
       "manifest": "stylized/manifest.json",
       "preview": "stylized/preview.png",
-      "sprites": 55,
+      "sprites": 43,
       "atlas_pages": 1,
-      "bytes": 391962
+      "bytes": 329530
     },
     {
       "id": "crystalline",
       "manifest": "crystalline/manifest.json",
       "preview": "crystalline/preview.png",
-      "sprites": 41,
+      "sprites": 33,
       "atlas_pages": 1,
-      "bytes": 231078
+      "bytes": 200233
     },
     {
       "id": "ghost",
       "manifest": "ghost/manifest.json",
       "preview": "ghost/preview.png",
-      "sprites": 33,
+      "sprites": 31,
       "atlas_pages": 1,
-      "bytes": 162475
+      "bytes": 153037
     },
     {
       "id": "scorpio-7",
       "manifest": "scorpio-7/manifest.json",
       "preview": "scorpio-7/preview.png",
-      "sprites": 139,
+      "sprites": 131,
       "atlas_pages": 1,
-      "bytes": 1397868
+      "bytes": 1389518
     }
   ]
 }

@@ -1,6 +1,7 @@
 // Run only on the dedicated managed browser with a disposable backend DB.
 // Pass the freshly resolved raw CDP endpoint; never infer it from a profile name.
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -14,8 +15,12 @@ const retro=requested.includes('--retro');
 const perf=requested.includes('--perf');
 const lifecycle=requested.includes('--lifecycle');
 const record=requested.includes('--record');
+const screenshots=requested.includes('--screenshots');
 const crossOrigin=requested.includes('--cross-origin');
 const fallback=requested.includes('--fallback');
+const files=['content.js','sprite-renderer.js','interaction-effects.js','manifest.json','background.js','shared.js','server/app.mjs','assets/designs-v4/catalog.json',
+  ...designs.flatMap(id=>['manifest.json','atlas-0.png'].map(f=>'assets/designs-v4/'+id+'/'+f))].sort();
+const candidate=Object.fromEntries(files.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
 const runId=Date.now().toString(36);
 const out=resolve('.design/evidence/v4-completion',runId);
 mkdirSync(out,{recursive:true});
@@ -58,7 +63,7 @@ const page=await connect(pages[0].webSocketDebuggerUrl);
 let option,opened,prior,priorLog,priorActivation,tabId,extension;
 const keys=['design','creature','mode','useJev','hunt','enabled','size','speed','wrapRejects'];
 const rows=[];
-async function save(){writeFileSync(out+'/report.json',JSON.stringify({runId,reduced,retro,perf,lifecycle,record,crossOrigin,fallback,rows},null,2))}
+async function save(){writeFileSync(out+'/report.json',JSON.stringify({runId,reduced,retro,perf,lifecycle,record,crossOrigin,fallback,screenshots,candidate,rows},null,2))}
 try{
   await browser.send('Target.activateTarget',{targetId:pages[0].id});
   await page.send('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:1,mobile:false});
@@ -76,7 +81,10 @@ try{
   const opt=await waitFor(async()=>(await targets()).find(t=>t.id===opened.targetId&&t.url==='chrome-extension://'+extension+'/options.html'));
   option=await connect(opt.webSocketDebuggerUrl);
   const optEval=x=>evaluate(option,x);
-  await waitFor(()=>optEval('typeof chrome!=="undefined" && !!chrome.tabs && !!chrome.storage?.local'));
+  await waitFor(()=>optEval('typeof chrome!=="undefined" && !!chrome.tabs && !!chrome.storage?.local && document.readyState==="complete"'));
+  // This temporary extension tab is an API controller, not an interactive
+  // settings window. Keep real user/desktop input from hitting its sliders.
+  await optEval('document.body.inert=true; document.body.style.pointerEvents="none"; true');
   const pageEval=x=>evaluate(page,x);
   tabId=await optEval('chrome.tabs.query({url:'+JSON.stringify(pageUrl)+'}).then(t=>{if(t.length!==1)throw Error("ambiguous tab");return t[0].id})');
   prior=await optEval('chrome.storage.local.get('+JSON.stringify(keys)+')');
@@ -97,11 +105,12 @@ try{
     fx.advance=function(a,now,valid){
       const result=advance(a,now,valid);
       if(result==='cancelled')self.__v4probe.cancelled=a.href;
+      if(result==='settled' && self.__v4probe.actions[a.href])self.__v4probe.actions[a.href].terminal='settled';
       return result;
     };
     function sampleRaf(ts){
       const p=self.__v4probe;
-      if(p.rafIntervals && p.last!==undefined && performance.now()-p.last<50){
+      if(p.rafIntervals && p.last!==undefined){
         if(p.lastRaf!==undefined){
           p.rafIntervals.push(ts-p.lastRaf);
           if(p.effectActive&&p.previousEffect)p.effectIntervals.push(ts-p.lastRaf);
@@ -115,7 +124,11 @@ try{
       const p=self.__v4probe;
       if(p.last!==undefined)p.intervals.push(now-p.last);
       p.last=now;p.draws++;p.effectActive=!!motion;
-      p.motion=motion?{root:motion.root,front:motion.front,layers:motion.layers}:null;
+      p.motion=motion?{root:motion.root,front:motion.front,stinger:motion.stinger,layers:motion.layers}:null;
+      p.source=asset.data.source_sha256;
+      if(!p.scales.includes(sp.scale))p.scales.push(sp.scale);
+      p.contactParts=asset.data.interaction_motion?.contact_parts;
+      if(motion&&!p.perf){p.renderPose=motion;p.renderScale=sp.R/Math.max(...Object.values(asset.data.legs).map(l=>Math.hypot(...l.foot)));p.renderSp={x:sp.x,y:sp.y,h:sp.h,R:sp.R};}
       if(motion&&!p.perf){
         const scale=sp.R/Math.max(...Object.values(asset.data.legs).map(l=>Math.hypot(...l.foot)));
         for(const [key,leg] of Object.entries(motion.legs)){
@@ -140,6 +153,14 @@ try{
         record.imagePixels=!!a.material?.bitmap;
         record.motion=p.motion;
         record.reduced=a.reduced;
+        record.part=a.reduced?'front':p.contactParts?.[a.kind]||'front';
+        if(!p.perf&&p.renderPose){
+          const v=p.renderPose[record.part],sp=p.renderSp;
+          const scale=p.renderScale;
+          const x=sp.x+scale*(v[0]*Math.cos(sp.h)-v[1]*Math.sin(sp.h));
+          const y=sp.y+scale*(v[0]*Math.sin(sp.h)+v[1]*Math.cos(sp.h));
+          record.vertexGap=Math.hypot(origin.x-x,origin.y-y);
+        }
       }
       if(!p.perf&&(a.target.className!==''||a.target.getAttribute('style')!==a.target.dataset.originalStyle))record.changed=true;
       draw(g,a,now,origin,h);
@@ -187,7 +208,7 @@ try{
       return [...nav.children].map(a=>({href:a.href,html:a.outerHTML,rect:a.getBoundingClientRect().toJSON(),color:getComputedStyle(a).color}));
     })()`);
   }
-  const resetProbe=scenario=>iso('self.__v4probe='+JSON.stringify({actions:{},intervals:[],rafIntervals:[],effectIntervals:[],draws:0,segments:0,worstResidual:0,scenario,triggered:false,perf}));
+  const resetProbe=scenario=>iso('self.__v4probe='+JSON.stringify({actions:{},intervals:[],rafIntervals:[],effectIntervals:[],draws:0,segments:0,worstResidual:0,scales:[],scenario,triggered:false,perf}));
   const settings=design=>({design,creature:'spider',mode:retro?'8bit':'neon',useJev:false,hunt:'matchtoken',enabled:true,size:1,speed:2,wrapRejects:true});
   const setSettings=design=>optEval('chrome.storage.local.set('+JSON.stringify(settings(design))+')');
   const records=async expected=>(await fetch(pageUrl+'api/results').then(r=>r.json())).actions.filter(a=>expected.some(e=>e.href===a.href));
@@ -268,17 +289,18 @@ try{
     }
     try{
       await waitFor(async()=>{
-        if(perf){
-          return iso('Object.values(self.__v4probe.actions).filter(a=>a.phases.includes("settle")).length>='+expected.length);
+        if(screenshots){
+          const current=await state();
+          if(current?.design===design&&['collect','wrap'].includes(current.effectPhase)&&!captured.has(current.effectMaterial)&&current.effectMaterial){
+            await shot(design+'-'+current.effectMaterial);captured.add(current.effectMaterial);
+          }
         }
-        probe=await iso('self.__v4probe');
-        const current=await state();
-        if(current?.design===design&&['collect','wrap'].includes(current.effectPhase)&&!captured.has(current.effectMaterial)&&current.effectMaterial){
-          await shot(design+'-'+current.effectMaterial);captured.add(current.effectMaterial);
-        }
-        return expected.every(e=>probe.actions[e.href]?.phases.includes('settle'));
+        const status=await iso('({scales:self.__v4probe.scales,settled:Object.values(self.__v4probe.actions).filter(a=>a.terminal==="settled").length})');
+        assert.ok(status.scales.every(s=>s===1),'unexpected creature scale during isolated fixture');
+        return status.settled>=expected.length;
       },90000);
     }catch(e){
+      probe=await iso('self.__v4probe').catch(()=>probe);
       await shot(design+'-failure').catch(()=>{});
       rows.push({design,error:e.message,probe,state:await state()});await save();throw e;
     }
@@ -310,6 +332,11 @@ try{
     assert.ok(expected.every(e=>probe.actions[e.href]?.contacts===1&&probe.actions[e.href].gap<=3&&!probe.actions[e.href].changed));
     assert.ok(row.unchanged&&row.stopped);
     assert.ok(probe.worstResidual<=.050001);
+    if(!perf)for(const a of Object.values(probe.actions)){
+      assert.ok(a.phases.includes('settle')&&a.terminal==='settled','settle frame and terminal state');
+      assert.equal(a.part,design==='scorpio-7'&&a.kind==='wrap'&&!reduced?'stinger':'front');
+      assert.ok(a.vertexGap<=1e-6,'effect origin must equal rendered vertex');
+    }
     if(perf)assert.ok(probe.rafIntervals.length>=600&&probe.effectIntervals.length>=600,'sustained interval sample');
     assert.ok(expected.every(e=>db.filter(a=>a.href===e.href).length===1));
   }

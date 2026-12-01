@@ -21,11 +21,10 @@ stationary feet during the action; front feet and body follow the sampled
 delta from the interaction's rest pose. Reject unreachable contacts before
 committing rather than teleport the creature or fake a hit.
 
-The native SCORPIO Tail Strike currently retracts the stinger behind the
-body. A forward strike requires a native motion correction and projection
-review; do not report a stinger hit merely because a tail sprite plays.
-The first pass uses claw contact for both actions and the native tail as
-secondary motion.
+R1 used claw contact for both actions because its native tail retracted.
+R2 corrects the native strike and uses the rendered stinger vertex for
+animated wrap. Reduced motion retains static claw contact. The runtime atlas
+and contact projections derive from the exact R2 native master.
 
 ## Required gates
 
@@ -44,3 +43,29 @@ secondary motion.
 Each gate is open until fresh evidence from the final candidate supports it.
 G1/G2 native sampling can pass independently of G3 browser contact. A
 successful unit test cannot substitute for a browser or visual gate.
+
+
+## R2 candidate evidence — 2026-12-01
+
+Native R2 is isolated in the sibling Blender workspace at
+`blender/refined/v4-release/r2`; originals and all 74 canonical hashes remain
+unchanged. At 48 Hz, 4,650 sampled poses have zero grounding failures and zero
+major-part collision pairs. All nine mesh QA reports pass. Nine fresh
+Eevee/Cycles render pairs and nine reconstruction sheets were visually
+reviewed, together with three changed-clip sheets. Engine silhouette IoU
+ranges from 0.9597 to 0.9952. This is sampled evidence, not continuous
+collision certification or user visual approval. G6 remains open.
+
+The exact R2 candidate passes full/reduced contact, material, lifecycle,
+retro, fallback and provenance checks. Each motion mode commits 36 actions
+exactly once; maximum contact gap is 0.217269 px, with zero rendered-vertex
+gap. Sustained measurements cover 108 further actions and 924–1,032 active
+effect intervals per variant. Every RAF/effect p95 is 16.800 ms; the visible
+inactive baseline is also 16.800 ms. G8 fails the unchanged 16.7 ms limit.
+No threshold adjustment or promotion is authorized.
+
+Evidence is selected explicitly in `.design/evidence/v4-completion/index.json`.
+Failed R2 runs remain preserved: mx4eflg5 (capture stall), mx4el2bh and
+mx4eqitq (unexpected scale changes). The passing runs use an inert options
+controller and a dedicated disposable QA profile. The original profile
+configuration was restored. Test/lint/build output is in r2-validation.log.

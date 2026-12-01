@@ -61,6 +61,7 @@
     if (data.interaction_motion) {
       const motion=data.interaction_motion;
       assert(data.schema_version===2 && motion.version===1 && /^[a-f0-9]{64}$/.test(motion.release_sha256), 'interaction motion');
+      if (motion.contact_parts) assert(id==='scorpio-7' && motion.contact_parts.bite==='front' && motion.contact_parts.wrap==='stinger', 'contact parts');
       for (const [kind,count] of [['bite',27],['wrap',32]]) {
         const frames=motion.clips?.[kind];
         assert(Array.isArray(frames) && frames.length===count, 'interaction frames');
@@ -102,6 +103,11 @@
     const a=appendages[t===1?0:Math.floor(t*appendages.length)];
     const add=p=>p.map((n,i)=>n+f.root[i]);
     return {...f,front:add(a.front),stinger:add(a.stinger),layers:{claws:a.claws,tail:a.tail}};
+  }
+
+  function contactVertex(data,kind,pose,reduced) {
+    const part=reduced?'front':data.interaction_motion?.contact_parts?.[kind]||'front';
+    return pose[part];
   }
 
   function worldPoint(data,sp,point) {
@@ -245,5 +251,5 @@
     g.restore();
   }
 
-  root.SpiderSprites={validate,rig,interactionPose,worldPoint,poseSprite,segmentTransform,frameFor,load,dispose,draw};
+  root.SpiderSprites={validate,rig,interactionPose,contactVertex,worldPoint,poseSprite,segmentTransform,frameFor,load,dispose,draw};
 })(typeof self !== 'undefined' ? self : this);

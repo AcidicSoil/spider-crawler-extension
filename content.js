@@ -546,7 +546,7 @@
   function contactOffset(kind) {
     const data=spriteAsset.data;
     const pose=self.SpiderSprites.interactionPose(data,kind,REDUCED?0:.5);
-    return pose ? self.SpiderSprites.worldPoint(data,{x:0,y:0,h:0,R:sp.R},pose.front)
+    return pose ? self.SpiderSprites.worldPoint(data,{x:0,y:0,h:0,R:sp.R},self.SpiderSprites.contactVertex(data,kind,pose,REDUCED))
       : {x:effectAnchor('mouth'),y:0};
   }
 
@@ -559,6 +559,11 @@
   function interactionPoint(motion,part) {
     return motion ? self.SpiderSprites.worldPoint(spriteAsset.data,sp,motion[part])
       : toWorld(effectAnchor(part==='front'?'mouth':'silk'),0);
+  }
+
+  function interactionContact(motion) {
+    return motion ? self.SpiderSprites.worldPoint(spriteAsset.data,sp,self.SpiderSprites.contactVertex(spriteAsset.data,interaction.kind,motion,interaction.reduced))
+      : interactionPoint(null,'front');
   }
 
   function beginInteraction(now) {
@@ -1412,7 +1417,7 @@
     if (spriteAsset) {
       self.SpiderSprites.draw(g, spriteAsset, sp, legPose, now, r8, motion);
       if (interaction && enhancedEffects()) {
-        const origin=interactionPoint(motion,'front');
+        const origin=interactionContact(motion);
         self.SpiderEffects.draw(g,interaction,now,origin,sp.h);
       } else if (sp.target && enhancedEffects()) {
         self.SpiderEffects.drawLock(g,sp.target.el.getBoundingClientRect(),self.SpiderEffects.profile(spriteAsset.data.id).color);
@@ -1476,7 +1481,7 @@
     d.effectKind = interaction?.kind || '';
     d.effectMaterial = interaction?.material?.kind || '';
     d.effectContact = interaction?.contactAt == null ? '' : String(interaction.contactAt);
-    d.effectAnchor = interaction && enhancedEffects() ? JSON.stringify(interactionPoint(interactionMotion(performance.now()),'front')) : '';
+    d.effectAnchor = interaction && enhancedEffects() ? JSON.stringify(interactionContact(interactionMotion(performance.now()))) : '';
     d.trail = String(sp.trail.length);
   }
 

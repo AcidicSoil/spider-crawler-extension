@@ -28,6 +28,8 @@ def pack(manifest, evidence):
         ]
     motion = {'version': 1, 'release_sha256': evidence['release']['sha256'],
               'anchors': native['anchors'], 'clips': clips}
+    if evidence.get('same_master') and manifest['id'] == 'scorpio-7':
+        motion['contact_parts'] = {'bite': 'front', 'wrap': 'stinger'}
     if manifest['id'] == 'scorpio-7':
         motion['appendages'] = {}
         for kind, claw, tail in [('bite', 'Claws', 'Stinger'), ('wrap', 'Claws', 'Tail Strike')]:

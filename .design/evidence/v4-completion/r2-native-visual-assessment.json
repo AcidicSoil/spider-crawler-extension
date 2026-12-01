@@ -1,0 +1,96 @@
+{
+  "assessment": "Agent visually reviewed nine Eevee/Cycles render pairs, nine native/pose comparison sheets and three changed-clip review sheets. Anatomy and silhouettes agree in reviewed views; no material visual discrepancy requiring repair identified. Not user approval or continuous collision certification.",
+  "engine_pairs": [
+    {
+      "design": "armored",
+      "source_sha256": "2fc41f35e4216138ac4521fc8441ff721db5a4bcc1665b39a9d4e0932dc0802b",
+      "renders": {
+        "eevee": "8504fd6eac6f26a4f3f299ca8418cf9172d62204ed2d130fc8d140ef46a25e7d",
+        "cycles": "f0a3307c1b6012dd88d4ee6df567440428138f28f14db64fb27651c58d0640fa"
+      },
+      "alpha_iou": 0.9866114897760467
+    },
+    {
+      "design": "ballista-spider",
+      "source_sha256": "cb13cbdd1505cb48003e0d0b471d674cbf0ec8d4361bf23a7fcbbd826e7956da",
+      "renders": {
+        "eevee": "5637d160d5bebb9c32ee127523a923ed36bc94138cbf7f922a647868eddfadf0",
+        "cycles": "fec3fe9751d99651bc8436a3907013229d81f29ab9a18aeabc6a2b4a298cf107"
+      },
+      "alpha_iou": 0.959709911361805
+    },
+    {
+      "design": "crystalline",
+      "source_sha256": "9bf6c8f01347a79b5621bc536fae400dc17d4b1e02808d289b6a5afd9aaf3732",
+      "renders": {
+        "eevee": "bfad35afb7395cf477d90d49529d1bc3d51c05c1bcac1a9fda60740a1f91f8b5",
+        "cycles": "3b9465c622c395b22e2a33154b7d6532aaf0cf5320b2ebd2e107307b645e1cd3"
+      },
+      "alpha_iou": 0.9883876730683341
+    },
+    {
+      "design": "ghost",
+      "source_sha256": "c11bc0f1f758170cbe9208984d80fa07fe16a4c992054752e1de571f8a601dfe",
+      "renders": {
+        "eevee": "4888a41b9e6ee0a71b258d86a64cf464f0f2c5c6d260c3d4920d40cd58d140f5",
+        "cycles": "d62e9a7e9aead72996d4c8a0920b1f436c4ba39b07211a7951c8c0104cf48d8b"
+      },
+      "alpha_iou": 0.9832677165354331
+    },
+    {
+      "design": "jumping-spider",
+      "source_sha256": "ee675749c8a12e77ecc6d3d605fc0ebf34dcca5f7af6bb65a512224417edf770",
+      "renders": {
+        "eevee": "d924a7fbdc28ff9365537dc38177d6f01ebe2a79b1953051aa4ef1b8d2ffc1b4",
+        "cycles": "d34dfbbd419e817e35e826f21506f346fd5b4b4a0ba8bd78742079d5773c1080"
+      },
+      "alpha_iou": 0.9914014180117665
+    },
+    {
+      "design": "mechanical",
+      "source_sha256": "45f11a7301a670ed470f2201bf274ee6d21b9815f90b7c834528356055d3d9ea",
+      "renders": {
+        "eevee": "ee2c0f0a141097f03fb4ee9fefa3af804cae7c0093100ba24b71e097226ac93b",
+        "cycles": "6645d873e359a3ff8bfeb4f84c436fec9bf32ccff3bad417bd0f31e92ff555a3"
+      },
+      "alpha_iou": 0.9927083333333333
+    },
+    {
+      "design": "scorpio-7",
+      "source_sha256": "d161786655f312d405a907946addea2be5716631ac0829dee2a67ea288e5a9b0",
+      "renders": {
+        "eevee": "423d18241b6d3c121d8b0232efc4d7098dbcc7229585f7946bce63296dc06386",
+        "cycles": "02d046f32a74f36e2ddcf138d3440dd20a4b832de7cfc67d6f6a6929803afdc9"
+      },
+      "alpha_iou": 0.9877464038359084
+    },
+    {
+      "design": "stylized",
+      "source_sha256": "941565c76373302867649e00b8fd5d463fe32ab901a870ce6574258d9e7bd368",
+      "renders": {
+        "eevee": "df4356c43565558ec3734191edb59a5b7ab5dfc005ef35d342bd32ab29df23d5",
+        "cycles": "02b95bbc335e7a9ff91347be78fc911cb294cc5d3a9559ab2aa07d4edbbcd8d2"
+      },
+      "alpha_iou": 0.9951570296448489
+    },
+    {
+      "design": "tarantula",
+      "source_sha256": "dbc56eb4d8117b979fb704c65666b5408ee5ea0af307a38af1ad56f100715c5a",
+      "renders": {
+        "eevee": "f004030d0d0985910800c191defa8535c7ad4ed745fe9347bc92dcd3cea75a75",
+        "cycles": "3c8a4ecccea2bacf01d5781fb2890e0946d214a491f8fc2440db42dc91c90f94"
+      },
+      "alpha_iou": 0.9837127845884414
+    }
+  ],
+  "engine_montage_sha256": "791d2d54804d3c72aa00e8734e1cd3feb0bc3e3880d47917c4fee91f352321ee",
+  "native_poses": 4650,
+  "sample_hz": 48,
+  "ground_failures": 0,
+  "major_collision_pairs": 0,
+  "limitations": [
+    "Finite pose sampling cannot exclude between-sample collisions",
+    "Intentional joints, ornaments and curves excluded from major-part collision checks",
+    "Full continuous native motion acceptance remains open"
+  ]
+}

@@ -150,3 +150,8 @@ gate. Earlier capture issue resolved: nine actual 1920x1080 screenshots.
 Evidence: .design/evidence/v4-release/summary.json, planner-stress.json,
 final-action-report.json, final-fallback-report.json, browser-report.json.
 No canonical promotion or commit/push performed.
+
+
+### R2 candidate status (2026-12-01)
+
+Exact native R2 masters and atlases are integrated; animated SCORPIO wrap uses the stinger, reduced motion uses the claw. Browser contact/material/lifecycle/fallback checks pass. See v4-definition-of-done.md and the completion evidence index for the remaining continuous native acceptance and strict performance blockers. No production promotion.
