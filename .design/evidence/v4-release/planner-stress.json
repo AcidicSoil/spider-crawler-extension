@@ -1,0 +1,380 @@
+[
+  {
+    "design": "armored",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.700000000000728,
+    "p99": 16.800000000000182,
+    "mean": 16.676111111111094,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.04809807478814654,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 1.5062551258803935e-13,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "jumping-spider",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.800000000000182,
+    "p99": 16.800000000000182,
+    "mean": 16.676111111111116,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.04809807478814632,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 1.1797821420476678e-13,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "tarantula",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.80000000000109,
+    "p99": 16.80000000000109,
+    "mean": 16.676111111111116,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.048098074788144984,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 9.649391823960326e-14,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "ballista-spider",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000109,
+    "mean": 16.676111111111116,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.04809807478814454,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 7.746302201289466e-14,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "crystalline",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000109,
+    "mean": 16.676666666666673,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.048098074788143874,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 7.888304520226981e-14,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "ghost",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "mean": 16.676111111111094,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.04809807478814476,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 1.3549597723625823e-13,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "mechanical",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "mean": 16.675555555555547,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.04809807478814476,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 1.8599865074767448e-13,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "stylized",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "mean": 16.676111111111116,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.04809807478814787,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 1.7690810804718137e-13,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  },
+  {
+    "design": "scorpio-7",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "samples": 180,
+    "p95": 16.799999999999272,
+    "p99": 16.80000000000291,
+    "mean": 16.676111111111116,
+    "over25": 0,
+    "probe": {
+      "frames": 181,
+      "max": 0.048098074788143874,
+      "exceeded": 0,
+      "segments": 2896,
+      "switches": 0,
+      "actions": {},
+      "last": {
+        "leg_fl_upper": "leg_fl_upper",
+        "leg_fl_lower": "leg_fl_lower",
+        "leg_fr_upper": "leg_fr_upper",
+        "leg_fr_lower": "leg_fr_lower",
+        "leg_m1l_upper": "leg_m1l_upper",
+        "leg_m1l_lower": "leg_m1l_lower",
+        "leg_m1r_upper": "leg_m1r_upper",
+        "leg_m1r_lower": "leg_m1r_lower",
+        "leg_m2l_upper": "leg_m2l_upper",
+        "leg_m2l_lower": "leg_m2l_lower",
+        "leg_m2r_upper": "leg_m2r_upper",
+        "leg_m2r_lower": "leg_m2r_lower",
+        "leg_rl_upper": "leg_rl_upper",
+        "leg_rl_lower": "leg_rl_lower",
+        "leg_rr_upper": "leg_rr_upper",
+        "leg_rr_lower": "leg_rr_lower"
+      },
+      "actionFrames": {},
+      "maxFootCorrection": 1.2967480970071788e-13,
+      "correctedFeet": 0,
+      "plantedCorrected": 0
+    }
+  }
+]

@@ -1,0 +1,596 @@
+[
+  {
+    "design": "armored",
+    "probe": {
+      "bite": {
+        "style": "crush",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 23934,
+          "contact": 7109,
+          "collect": 7140,
+          "settle": 7087
+        },
+        "contactGap": 0.9704578032557115,
+        "frames": 75,
+        "elapsed": 1083.7999999970198
+      },
+      "wrap": {
+        "style": "crush",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21952,
+          "contact": 17024,
+          "wrap": 17023,
+          "settle": 20733
+        },
+        "contactGap": 0,
+        "frames": 75,
+        "elapsed": 1102.9000000059605
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-armored",
+          "spider-armored — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-armored",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "jumping-spider",
+    "probe": {
+      "bite": {
+        "style": "shred",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 27377,
+          "contact": 7117,
+          "collect": 7158,
+          "settle": 9366
+        },
+        "contactGap": 1.4210854715202004e-14,
+        "frames": 73,
+        "elapsed": 1084.1000000014901
+      },
+      "wrap": {
+        "style": "shred",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21927,
+          "contact": 16989,
+          "wrap": 16990,
+          "settle": 21660
+        },
+        "contactGap": 0,
+        "frames": 73,
+        "elapsed": 1067.1000000014901
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-jumping-spider",
+          "spider-jumping-spider — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-jumping-spider",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "tarantula",
+    "probe": {
+      "bite": {
+        "style": "entangle",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 24349,
+          "contact": 7558,
+          "collect": 7559,
+          "settle": 6809
+        },
+        "contactGap": 0.4845932494553625,
+        "frames": 72,
+        "elapsed": 1099.8000000044703
+      },
+      "wrap": {
+        "style": "entangle",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21945,
+          "contact": 17038,
+          "wrap": 17037,
+          "settle": 19220
+        },
+        "contactGap": 0.4288555964621565,
+        "frames": 81,
+        "elapsed": 1099.8999999985099
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-tarantula",
+          "spider-tarantula — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-tarantula",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "ballista-spider",
+    "probe": {
+      "bite": {
+        "style": "pierce",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 26783,
+          "contact": 6981,
+          "collect": 6980,
+          "settle": 9411
+        },
+        "contactGap": 0.5287334573776505,
+        "frames": 71,
+        "elapsed": 1084.4000000059605
+      },
+      "wrap": {
+        "style": "pierce",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21899,
+          "contact": 16704,
+          "wrap": 16705,
+          "settle": 22148
+        },
+        "contactGap": 0.2944561571327202,
+        "frames": 71,
+        "elapsed": 1067.3999999985099
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-ballista-spider",
+          "spider-ballista-spider — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-ballista-spider",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "mechanical",
+    "probe": {
+      "bite": {
+        "style": "shear",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 25307,
+          "contact": 7036,
+          "collect": 7039,
+          "settle": 10115
+        },
+        "contactGap": 1.4210854715202004e-14,
+        "frames": 75,
+        "elapsed": 1083.8999999985099
+      },
+      "wrap": {
+        "style": "shear",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21882,
+          "contact": 16983,
+          "wrap": 16984,
+          "settle": 22664
+        },
+        "contactGap": 0.342709830083105,
+        "frames": 76,
+        "elapsed": 1124.6999999955297
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-mechanical",
+          "spider-mechanical — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-mechanical",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "stylized",
+    "probe": {
+      "bite": {
+        "style": "elastic",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 23290,
+          "contact": 6992,
+          "collect": 7012,
+          "settle": 7875
+        },
+        "contactGap": 0,
+        "frames": 62,
+        "elapsed": 1084
+      },
+      "wrap": {
+        "style": "elastic",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21484,
+          "contact": 16558,
+          "wrap": 16579,
+          "settle": 19269
+        },
+        "contactGap": 0.855335556057829,
+        "frames": 74,
+        "elapsed": 1050.5
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-stylized",
+          "spider-stylized — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-stylized",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "crystalline",
+    "probe": {
+      "bite": {
+        "style": "crystal",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 24777,
+          "contact": 6668,
+          "collect": 6672,
+          "settle": 6991
+        },
+        "contactGap": 1.4210854715202004e-14,
+        "frames": 69,
+        "elapsed": 1092
+      },
+      "wrap": {
+        "style": "crystal",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21908,
+          "contact": 16768,
+          "wrap": 16775,
+          "settle": 20420
+        },
+        "contactGap": 0,
+        "frames": 77,
+        "elapsed": 1117.8999999985099
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-crystalline",
+          "spider-crystalline — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-crystalline",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "ghost",
+    "probe": {
+      "bite": {
+        "style": "dissolve",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 22387,
+          "contact": 7350,
+          "collect": 7387,
+          "settle": 8744
+        },
+        "contactGap": 0.13548669108579708,
+        "frames": 38,
+        "elapsed": 909.8000000044703
+      },
+      "wrap": {
+        "style": "dissolve",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21866,
+          "contact": 17318,
+          "wrap": 17330,
+          "settle": 21246
+        },
+        "contactGap": 0,
+        "frames": 65,
+        "elapsed": 1051.0999999940395
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-ghost",
+          "spider-ghost — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-ghost",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  },
+  {
+    "design": "scorpio-7",
+    "probe": {
+      "bite": {
+        "style": "sting",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "collect",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 24205,
+          "contact": 6638,
+          "collect": 6666,
+          "settle": 9341
+        },
+        "contactGap": 4.263256414560601e-14,
+        "frames": 70,
+        "elapsed": 1084.6000000014901
+      },
+      "wrap": {
+        "style": "sting",
+        "reduced": false,
+        "phases": [
+          "anticipation",
+          "contact",
+          "wrap",
+          "settle"
+        ],
+        "pixels": {
+          "anticipation": 21770,
+          "contact": 16383,
+          "wrap": 16382,
+          "settle": 21130
+        },
+        "contactGap": 0,
+        "frames": 72,
+        "elapsed": 1090.1000000014901
+      }
+    },
+    "clean": {
+      "overlay": false,
+      "marks": 0,
+      "links": [
+        [
+          "http://127.0.0.1:5195/fx-fixture/spider-scorpio-7",
+          "spider-scorpio-7 — collect this link"
+        ],
+        [
+          "http://127.0.0.1:5195/fx-fixture/other-scorpio-7",
+          "unrelated target — wrap this link"
+        ]
+      ],
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    "ok": true,
+    "captured": [
+      "bite",
+      "wrap"
+    ]
+  }
+]

@@ -113,6 +113,11 @@ test('backend serves extension preview without exposing local files', async () =
     const manifest = await fetch(testServer.base + '/assets/designs/ballista-spider/manifest.json');
     assert.equal((await manifest.json()).id, 'ballista-spider');
     assert.equal((await fetch(testServer.base + '/assets/designs/ballista-spider/assembled.png')).status, 404);
+    const v4 = await fetch(testServer.base + '/assets/designs-v4/ballista-spider/manifest.json');
+    assert.equal(v4.status, 200);
+    assert.equal((await v4.json()).schema_version, 2);
+    assert.equal((await fetch(testServer.base + '/assets/designs-v4/ballista-spider/atlas-0.png')).status, 200);
+    assert.equal((await fetch(testServer.base + '/assets/designs-v4/ballista-spider/assembled.png')).status, 404);
     assert.equal((await fetch(testServer.base + '/sprite-renderer.js')).status, 200);
     assert.equal((await fetch(testServer.base + '/.git/config')).status, 404);
     assert.equal((await fetch(testServer.base + '/server/app.mjs')).status, 404);

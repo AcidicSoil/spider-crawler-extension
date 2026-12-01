@@ -85,6 +85,8 @@
   let spriteAsset = null;
   let spriteRequest = null;
   let spriteStatus = 'original';
+  let interaction = null;
+  const effectTimers = new Set();
   const rings = [];                   // {x,y,t}
   const cocoons = [];                 // {x,y,w,h,t,dur}
   const jev = { busy: false, lastMs: null, perLink: null, error: null, errorAt: 0, calls: 0 };
@@ -169,6 +171,7 @@
     const R = (kind === 'octopus' ? 104 : 112) * scale;
     const legs = makeLegs(kind, scale, R);
     const prev = sp;
+    if (interaction) clearEffects();
     sp = {
       x, y, h: h == null ? Math.random() * Math.PI * 2 : h,
       vx: 0, vy: 0, speed: 0, scale, R, legs, kindOf: kind,
@@ -185,6 +188,7 @@
   }
 
   function clearSprite() {
+    if (interaction) { clearEffects();releaseTarget();if(sp){sp.state='idle';sp.waitUntil=performance.now()+IDLE_MIN;} }
     spriteRequest?.controller.abort();
     spriteRequest = null;
     if (spriteAsset) {
@@ -210,15 +214,22 @@
     const request = {id, controller: new AbortController()};
     spriteRequest = request;
     spriteStatus = 'loading';
-    const path = 'assets/designs/' + id + '/';
-    const base = HAS_STORAGE ? chrome.runtime.getURL(path) : new URL(path, location.href).href;
-    self.SpiderSprites.load(id, base, request.controller.signal).then(asset => {
+    const base = version => {
+      const path = 'assets/designs' + version + '/' + id + '/';
+      return HAS_STORAGE ? chrome.runtime.getURL(path) : new URL(path, location.href).href;
+    };
+    const signal = request.controller.signal;
+    self.SpiderSprites.load(id, base('-v4'), signal).catch(error => {
+      if (signal.aborted) throw error;
+      return self.SpiderSprites.load(id, base(''), signal);
+    }).then(asset => {
       if (spriteRequest !== request || !running) {
         self.SpiderSprites.dispose(asset);
         return;
       }
       spriteAsset = asset;
       spriteStatus = 'active';
+      if (enhancedEffects()) sp?.target?.el.classList.remove('__spider_hit');
       plantLegs();
     }).catch(() => {
       if (spriteRequest === request) spriteStatus = 'fallback';
@@ -442,7 +453,7 @@
         const select = response => {
           if (sessionId !== currentSession) return;
           backend.busy = false;
-          if (!running || !sp) return;
+          if (!running || !sp || sp.target || sp.state==='collect' || sp.state==='anticipate') return;
           if (!response?.ok) {
             backend.error = response?.error || 'backend_offline';
             backend.retryAt = Date.now() + 3000;
@@ -455,7 +466,7 @@
           if (link && !visited.has(link.href)) {
             sp.target = link;
             sp.kind = link.v.kind;
-            link.el.classList.add('__spider_hit');
+            if (!enhancedEffects()) link.el.classList.add('__spider_hit');
             sp.state = 'walk';
           }
           updateHud();
@@ -480,7 +491,7 @@
     if (pick) {
       sp.target = pick;
       sp.kind = pick.v.kind;
-      pick.el.classList.add('__spider_hit');
+      if (!enhancedEffects()) pick.el.classList.add('__spider_hit');
       sp.state = 'walk';
       return;
     }
@@ -502,6 +513,89 @@
       sp.target.el.classList.remove('__spider_hit');
       sp.target = null;
       sp.kind = null;
+      sp.contactAligning=false;
+    }
+  }
+
+  function effectLater(fn, ms) {
+    const timer = setTimeout(() => { effectTimers.delete(timer); if (running) fn(); }, ms);
+    effectTimers.add(timer);
+  }
+
+  function clearEffects(restoreAll = true) {
+    const target = interaction?.target;
+    for (const timer of effectTimers) clearTimeout(timer);
+    effectTimers.clear();
+    interaction = null;
+    if (sp) {sp.silk = null;sp.effectReduced=false;sp.contactAligning=false;}
+    rings.length = 0;
+    cocoons.length = 0;
+    if (restoreAll) document.querySelectorAll('.__spider_hit, .__spider_cocoon').forEach(el => el.classList.remove('__spider_hit', '__spider_cocoon'));
+    else target?.classList.remove('__spider_hit', '__spider_cocoon');
+    overlayRoot?.querySelectorAll('.__spider_chip').forEach(el => el.remove());
+  }
+
+  function effectAnchor(part) {
+    return self.SpiderEffects.anchor(spriteAsset.data, sp.R, part);
+  }
+
+  function enhancedEffects() {
+    return spriteAsset?.data.schema_version === 2 && self.SpiderEffects;
+  }
+
+  function contactOffset(kind) {
+    const data=spriteAsset.data;
+    const pose=self.SpiderSprites.interactionPose(data,kind,REDUCED?0:.5);
+    return pose ? self.SpiderSprites.worldPoint(data,{x:0,y:0,h:0,R:sp.R},pose.front)
+      : {x:effectAnchor('mouth'),y:0};
+  }
+
+  function interactionMotion(now) {
+    return interaction && enhancedEffects()
+      ? self.SpiderSprites.interactionPose(spriteAsset.data,interaction.kind,self.SpiderEffects.progress(interaction,now))
+      : null;
+  }
+
+  function interactionPoint(motion,part) {
+    return motion ? self.SpiderSprites.worldPoint(spriteAsset.data,sp,motion[part])
+      : toWorld(effectAnchor(part==='front'?'mouth':'silk'),0);
+  }
+
+  function beginInteraction(now) {
+    if (!enhancedEffects()) { arrive(now); return; }
+    interaction = self.SpiderEffects.begin(spriteAsset.data.id, sp.kind, sp.target.el, now, REDUCED);
+    interaction.href = sp.target.href;
+    interaction.rect = sp.target.el.getBoundingClientRect();
+    sp.effectReduced=REDUCED;
+    sp.contactAligning=false;
+    interaction.shards = self.SpiderEffects.fragments(sp.target.text || sp.target.href, interaction.profile);
+    sp.state = 'anticipate';
+  }
+
+  function advanceInteraction(now) {
+    const a = interaction;
+    if (!a) return;
+    const el = a.target, rect = el.getBoundingClientRect();
+    const visible = el.isConnected && el.href===a.href && rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.bottom > 0 && rect.left < innerWidth && rect.top < innerHeight;
+    const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+    const offset = enhancedEffects() ? contactOffset(a.kind) : {x:0,y:0};
+    const contact = toWorld(offset.x,offset.y);
+    const inReach = a.contactAt !== null || Math.hypot(cx-contact.x,cy-contact.y) <= 3;
+    const phase = self.SpiderEffects.advance(a,now,visible && inReach && !!enhancedEffects());
+    if (phase === 'cancelled') {
+      clearEffects(false);releaseTarget();sp.state='idle';sp.waitUntil=now+IDLE_MIN;
+      return;
+    }
+    a.rect=rect;
+    if (phase === 'contact') {
+      a.material=REDUCED?{kind:self.SpiderEffects.materialKind(el)}:self.SpiderEffects.captureMaterial(el);
+      arrive(now);
+    }
+    else if (phase === 'settled') { interaction=null;sp.effectReduced=false; }
+    else if (a.contactAt !== null && sp.silk) {
+      sp.silk.x=cx;sp.silk.y=cy;
+      for (const r of rings) if(r.target===el) { r.x=cx;r.y=cy; }
+      for (const c of cocoons) if(c.target===el) { c.x=cx;c.y=cy;c.w=rect.width;c.h=rect.height; }
     }
   }
 
@@ -512,16 +606,20 @@
     chip.style.transform = `translate(${x}px, ${y}px)`;
     overlayRoot.appendChild(chip);
     const hr = hud && cfg.showHud ? hud.getBoundingClientRect() : { left: window.innerWidth - 120, top: window.innerHeight - 30 };
+    chip.setAttribute('aria-hidden','true');
+    if (REDUCED) { effectLater(() => chip.remove(), 600); return; }
     requestAnimationFrame(() => {
+      if (!chip.isConnected) return;
       chip.style.transform = `translate(${hr.left}px, ${hr.top}px) scale(.35) rotate(-8deg)`;
       chip.style.opacity = '0';
     });
-    setTimeout(() => chip.remove(), 1000);
+    effectLater(() => chip.remove(), 1000);
   }
 
   function arrive(now) {
     const t = sp.target;
     const kind = sp.kind;
+    if (!t || !t.el.isConnected || visited.has(t.href)) { if(interaction)clearEffects(false);releaseTarget();sp.state='idle';sp.waitUntil=now+IDLE_MIN;return; }
     visited.add(t.href);
     if (HAS_STORAGE && /^https?:$/.test(location.protocol)) {
       chrome.runtime.sendMessage({
@@ -542,18 +640,18 @@
     if (kind === 'wrap') {
       const blobs = [];
       for (let b = 0; b < 7; b++) blobs.push({ a: Math.random() * Math.PI * 2, d: Math.random(), r: 0.5 + Math.random() * 0.6 });
-      cocoons.push({ x: cx, y: cy, w: r.width, h: r.height, t: 0, dur: WRAP_MS / 1000, kind: cfg.creature, blobs });
+      if (!(interaction && REDUCED)) cocoons.push({ target:el, x: cx, y: cy, w: r.width, h: r.height, t: 0, dur: WRAP_MS / 1000, kind: cfg.creature, blobs });
       sp.silk = { x: cx, y: cy, until: now + WRAP_MS, start: now };
       wrapped++;
-      setTimeout(() => { el.classList.remove('__spider_hit'); el.classList.add('__spider_cocoon'); }, WRAP_MS * 0.6);
+      if (!interaction) effectLater(() => { if (el.isConnected) { el.classList.remove('__spider_hit'); el.classList.add('__spider_cocoon'); } }, WRAP_MS * 0.6);
       sp.waitUntil = now + WRAP_MS;
     } else {
-      rings.push({ x: cx, y: cy, t: 0 });
+      if (!(interaction && REDUCED)) rings.push({ target:el, x: cx, y: cy, t: 0 });
       sp.silk = { x: cx, y: cy, until: now + BITE_MS, start: now };
       ripChip(t, r.left, r.top);
       finds++;
       queueLog({ text: t.text, href: t.href, page: location.href, at: Date.now(), hunt: cfg.hunt || null, p: v.p, by: v.by });
-      setTimeout(() => el.classList.remove('__spider_hit'), BITE_MS);
+      if (!interaction) effectLater(() => el.classList.remove('__spider_hit'), BITE_MS);
       sp.waitUntil = now + BITE_MS;
     }
     updateHud();
@@ -590,6 +688,8 @@
         if (sp.trail[i].t > 2.6) sp.trail.splice(i, 1);
       }
     }
+    if (interaction) advanceInteraction(now);
+    if (sp.state === 'anticipate') { sp.speed=0;return; }
     if (sp.state === 'collect' || sp.state === 'idle') {
       sp.speed = 0;
       sp.squash = lerp(sp.squash, 0, Math.min(1, dt * 6));
@@ -612,16 +712,42 @@
     const dx = sp.tx - sp.x;
     const dy = sp.ty - sp.y;
     const dist = Math.hypot(dx, dy);
-    const stopDist = sp.kindOf === 'octopus' ? 72 * sp.scale : sp.kindOf === 'slime' ? 66 * sp.scale : 8;
-    if (dist < (sp.target ? stopDist : 8)) {
+    const offset = enhancedEffects() && sp.target ? contactOffset(sp.kind) : null;
+    const stopDist = offset ? Math.hypot(offset.x,offset.y) : sp.kindOf === 'octopus' ? 72 * sp.scale : sp.kindOf === 'slime' ? 66 * sp.scale : 8;
+    if (dist < (sp.target ? stopDist : 8) || (sp.target && enhancedEffects() && dist <= stopDist+1)) {
       sp.speed = 0;
-      if (sp.target) arrive(now);
+      if (sp.target) {
+        if (enhancedEffects()) {
+          const desired = Math.atan2(dy,dx)-Math.atan2(offset.y,offset.x);
+          const diff = wrapAngle(desired-sp.h);
+          sp.h += clamp(diff,-TURN_RATE*dt,TURN_RATE*dt);
+          if (Math.abs(diff)>.015) { sp.contactAligning=false;return; }
+          const contact=toWorld(offset.x,offset.y);
+          const x=sp.x+sp.tx-contact.x, y=sp.y+sp.ty-contact.y;
+          const remaining=Math.hypot(x-sp.x,y-sp.y);
+          const step=Math.min(remaining,BASE_SPEED*dt);
+          if(remaining>.25){
+            sp.contactAligning=false;
+            sp.vx=(x-sp.x)/remaining*step/Math.max(dt,1e-4);
+            sp.vy=(y-sp.y)/remaining*step/Math.max(dt,1e-4);
+            sp.x+=sp.vx*dt;sp.y+=sp.vy*dt;sp.speed=Math.hypot(sp.vx,sp.vy);
+            return;
+          }
+          sp.contactAligning=true;
+          if (spriteAsset.data.interaction_motion && sp.legs.some(leg=>{
+            const rest=toWorld(leg.rest.x,leg.rest.y);
+            return leg.stepping || Math.hypot(leg.foot.x-rest.x,leg.foot.y-rest.y)>.3;
+          })) return;
+        }
+        beginInteraction(now);
+      }
       else {
         sp.state = 'idle';
         sp.waitUntil = now + IDLE_MIN + Math.random() * (IDLE_MAX - IDLE_MIN);
       }
       return;
     }
+    sp.contactAligning=false;
     const desired = Math.atan2(dy, dx);
     const diff = wrapAngle(desired - sp.h);
     sp.h += clamp(diff, -TURN_RATE * dt, TURN_RATE * dt);
@@ -657,9 +783,28 @@
     }
   }
 
+  function fitReach(hip, foot, l1, l2, side) {
+    const dx = foot.x - hip.x, dy = foot.y - hip.y;
+    const distance = Math.hypot(dx, dy);
+    const reachable = clamp(distance, Math.abs(l1 - l2) + .00001, l1 + l2 - .00001);
+    if (distance === reachable) return foot;
+    const angle = distance > 1e-9 ? Math.atan2(dy, dx) : sp.h + side * Math.PI / 2;
+    return {x:hip.x + Math.cos(angle)*reachable,y:hip.y + Math.sin(angle)*reachable};
+  }
+
+  function fitSwingFoot(leg, hip) {
+    const lift = leg.lift * sp.R * .12;
+    const dx = -Math.sin(sp.h)*leg.side*lift, dy = Math.cos(sp.h)*leg.side*lift;
+    const foot = fitReach(hip,{x:leg.foot.x+dx,y:leg.foot.y+dy},leg.l1,leg.l2*(1+leg.lift*.05),leg.side);
+    leg.foot.x=foot.x-dx;
+    leg.foot.y=foot.y-dy;
+  }
+
   function updateLegs(dt) {
+    if (interaction && spriteAsset?.data.interaction_motion) return;
     const moving = sp.speed > 5;
-    const thresh = sp.R * (moving ? 0.30 : 0.09);
+    const bounded = spriteAsset?.data.schema_version === 2;
+    const thresh = sp.contactAligning ? .25 : sp.R * (moving ? 0.30 : 0.09);
     const stepDur = STEP_DUR / Math.sqrt(clamp(+cfg.speed || 1, 0.5, 2));
     const lead = stepDur * 1.7;
     const steppingGroup = [false, false];
@@ -676,6 +821,8 @@
         leg.foot.x = lerp(leg.from.x, leg.to.x, k);
         leg.foot.y = lerp(leg.from.y, leg.to.y, k);
         leg.lift = Math.sin(Math.PI * Math.min(1, leg.t));
+        if (leg.t >= 1) leg.lift = 0;
+        if (bounded) fitSwingFoot(leg,toWorld(leg.hip.x,leg.hip.y));
         if (leg.t >= 1) { leg.stepping = false; leg.lift = 0; sp.stepsTaken++; }
         continue;
       }
@@ -686,9 +833,11 @@
         : (leg.l1 + leg.l2) * 0.96;
       const dHip = Math.hypot(leg.foot.x - hip.x, leg.foot.y - hip.y);
       const dIdeal = Math.hypot(leg.foot.x - ideal.x, leg.foot.y - ideal.y);
-      if ((dIdeal > thresh && !steppingGroup[1 - leg.group]) || dHip > reachMax) {
+      const unreachable = bounded && (dHip > leg.l1+leg.l2-.00001 || dHip < Math.abs(leg.l1-leg.l2)+.00001);
+      if ((dIdeal > thresh && !steppingGroup[1 - leg.group]) || dHip > reachMax || unreachable) {
         leg.stepping = true;
         leg.t = 0;
+        if (unreachable) fitSwingFoot(leg,hip);
         leg.from = { x: leg.foot.x, y: leg.foot.y };
         leg.to = ideal;
         steppingGroup[leg.group] = true;
@@ -708,9 +857,15 @@
     const nx = -Math.sin(sp.h) * leg.side;
     const ny = Math.cos(sp.h) * leg.side;
     const lift = leg.lift * sp.R * 0.12;
-    const fx = leg.foot.x + nx * lift;
-    const fy = leg.foot.y + ny * lift;
-    const knee = solveKnee(hip.x, hip.y, fx, fy, leg.l1, leg.l2 * (1 + leg.lift * 0.05), leg.side, leg.bend);
+    let fx = leg.foot.x + nx * lift;
+    let fy = leg.foot.y + ny * lift;
+    const l2 = leg.l2 * (1 + leg.lift * 0.05);
+    if (spriteAsset?.data.schema_version === 2) {
+      // The swing planner normally keeps feet reachable; retain a draw guard.
+      const foot=fitReach(hip,{x:fx,y:fy},leg.l1,l2,leg.side);
+      fx=foot.x;fy=foot.y;
+    }
+    const knee = solveKnee(hip.x, hip.y, fx, fy, leg.l1, l2, leg.side, leg.bend);
     return {hip,knee,foot:{x:fx,y:fy},nx,ny};
   }
 
@@ -1169,12 +1324,13 @@
     g.restore();
   }
 
-  function drawFx(g, now, dt, r8) {
+  function drawFx(g, now, dt, r8, motion) {
     const k = skin;
+    if (interaction && REDUCED) return;
     if (sp.silk && now < sp.silk.until && sp.kindOf !== 'spider') {
       drawGrab(g, now, r8);
     } else if (sp.silk && now < sp.silk.until) {
-      const sw = toWorld(-62 * sp.scale, 0);
+      const sw = interaction && enhancedEffects() ? interactionPoint(motion,interaction.kind==='wrap'?'rear':'front') : toWorld(-62 * sp.scale,0);
       g.save();
       g.strokeStyle = hexA(k.legTip, 0.85);
       glow(g, k.accent, 10, r8);
@@ -1244,7 +1400,8 @@
   function drawScene(g, now, dt, r8) {
     const kind = sp.kindOf;
     if (kind === 'slime') drawTrail(g, r8);
-    drawFx(g, now, dt, r8);
+    const motion=interactionMotion(now);
+    drawFx(g, now, dt, r8, motion);
     if (kind === 'slime') { drawSlime(g, now, r8); return; }
     const order = sp.legs.slice().sort((a, b) => b.i - a.i);
     if (kind === 'octopus') {
@@ -1253,7 +1410,13 @@
       return;
     }
     if (spriteAsset) {
-      self.SpiderSprites.draw(g, spriteAsset, sp, legPose, now, r8);
+      self.SpiderSprites.draw(g, spriteAsset, sp, legPose, now, r8, motion);
+      if (interaction && enhancedEffects()) {
+        const origin=interactionPoint(motion,'front');
+        self.SpiderEffects.draw(g,interaction,now,origin,sp.h);
+      } else if (sp.target && enhancedEffects()) {
+        self.SpiderEffects.drawLock(g,sp.target.el.getBoundingClientRect(),self.SpiderEffects.profile(spriteAsset.data.id).color);
+      }
       return;
     }
     for (const leg of order) drawLeg(g, leg, r8);
@@ -1307,6 +1470,13 @@
     d.creature = sp.kindOf;
     d.design = spriteAsset?.data.id || 'original';
     d.spriteStatus = spriteStatus;
+    d.spriteSchema = String(spriteAsset?.data.schema_version || 0);
+    d.effectPhase = interaction?.phase || '';
+    d.effectStyle = interaction?.profile.style || '';
+    d.effectKind = interaction?.kind || '';
+    d.effectMaterial = interaction?.material?.kind || '';
+    d.effectContact = interaction?.contactAt == null ? '' : String(interaction.contactAt);
+    d.effectAnchor = interaction && enhancedEffects() ? JSON.stringify(interactionPoint(interactionMotion(performance.now()),'front')) : '';
     d.trail = String(sp.trail.length);
   }
 
@@ -1377,6 +1547,7 @@
     cancelAnimationFrame(rafId);
     flush();
     releaseTarget();
+    clearEffects();
     sp = null;
     rings.length = 0;
     cocoons.length = 0;
@@ -1393,6 +1564,7 @@
     const prevHunt = cfg.hunt;
     cfg = Object.assign({}, DEFAULTS, next, HAS_STORAGE ? { enabled: tabEnabled } : {});
     if (cfg.hunt !== prevHunt && !first) {
+      if (sp) { clearEffects();releaseTarget();sp.state='idle';sp.waitUntil=performance.now()+IDLE_MIN; }
       verdicts.clear();
       document.querySelectorAll('.__spider_cocoon').forEach((el) => el.classList.remove('__spider_cocoon'));
       visited.clear();

@@ -1,0 +1,11 @@
+[tasks.test]
+description = "Run the existing extension and backend tests"
+run = "./scripts/test.sh"
+
+[tasks.lint]
+description = "Check JavaScript syntax"
+run = "node scripts/verify-unpacked.mjs --syntax"
+
+[tasks.build]
+description = "Verify the loadable unpacked extension and atlas integrity"
+run = "node scripts/verify-unpacked.mjs"

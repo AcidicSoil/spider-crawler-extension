@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EXTENSION_ORIGIN = /^chrome-extension:\/\/[a-p]{32}$/;
 const PREVIEW_FILES = new Set([
-  'server/dashboard.html', 'popup.html', 'options.html', 'ui.css', 'shared.js', 'popup.js', 'options.js', 'content.js', 'sprite-renderer.js', 'assets/designs/catalog.json',
+  'server/dashboard.html', 'popup.html', 'options.html', 'ui.css', 'shared.js', 'popup.js', 'options.js', 'content.js', 'sprite-renderer.js', 'interaction-effects.js', 'assets/designs/catalog.json',
 ]);
 const validUrl = value => typeof value === 'string' && value.length <= 2048 &&
   /^https?:\/\/[^\s]+$/i.test(value) && (() => {
@@ -126,7 +126,7 @@ export function createBackend({ dbPath } = {}) {
 
     if (request.method !== 'GET' && request.method !== 'HEAD') return error('Not found', 404);
     let file = url.pathname === '/' ? 'server/dashboard.html' : url.pathname.slice(1);
-    const designResource = /^assets\/designs\/(armored|ballista-spider|crystalline|ghost|jumping-spider|mechanical|scorpio-7|stylized|tarantula)\/(manifest\.json|preview\.png|atlas-[0-3]\.png)$/.test(file);
+    const designResource = /^assets\/designs(?:-v4)?\/(armored|ballista-spider|crystalline|ghost|jumping-spider|mechanical|scorpio-7|stylized|tarantula)\/(manifest\.json|preview\.png|atlas-[0-3]\.png)$/.test(file);
     if (!PREVIEW_FILES.has(file) && !designResource && !/^icons\/[a-zA-Z0-9_-]+\.png$/.test(file)) {
       return error('Not found', 404);
     }

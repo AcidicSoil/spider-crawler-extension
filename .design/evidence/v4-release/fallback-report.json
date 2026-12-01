@@ -1,0 +1,22 @@
+{
+  "x": "837.9",
+  "y": "112.3",
+  "state": "walk",
+  "planted": "1",
+  "steps": "155",
+  "feet": "919,24,1;887,200,0;847,6,1;861,218,1;823,8,1;822,217,1;786,21,1;786,203,1",
+  "finds": "2",
+  "wrapped": "1",
+  "mode": "neon",
+  "skin": "venom",
+  "hunt": "kw",
+  "jevCalls": "0",
+  "jevPerLink": "",
+  "jevError": "",
+  "scale": "1.00",
+  "creature": "spider",
+  "design": "armored",
+  "spriteStatus": "active",
+  "spriteSchema": "1",
+  "trail": "0"
+}

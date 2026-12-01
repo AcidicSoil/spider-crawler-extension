@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "designs": [
+    {
+      "id": "armored",
+      "manifest": "armored/manifest.json",
+      "preview": "armored/preview.png",
+      "sprites": 35,
+      "atlas_pages": 1,
+      "bytes": 181876
+    },
+    {
+      "id": "jumping-spider",
+      "manifest": "jumping-spider/manifest.json",
+      "preview": "jumping-spider/preview.png",
+      "sprites": 59,
+      "atlas_pages": 1,
+      "bytes": 560053
+    },
+    {
+      "id": "tarantula",
+      "manifest": "tarantula/manifest.json",
+      "preview": "tarantula/preview.png",
+      "sprites": 35,
+      "atlas_pages": 1,
+      "bytes": 537421
+    },
+    {
+      "id": "ballista-spider",
+      "manifest": "ballista-spider/manifest.json",
+      "preview": "ballista-spider/preview.png",
+      "sprites": 33,
+      "atlas_pages": 1,
+      "bytes": 123975
+    },
+    {
+      "id": "mechanical",
+      "manifest": "mechanical/manifest.json",
+      "preview": "mechanical/preview.png",
+      "sprites": 49,
+      "atlas_pages": 1,
+      "bytes": 346175
+    },
+    {
+      "id": "stylized",
+      "manifest": "stylized/manifest.json",
+      "preview": "stylized/preview.png",
+      "sprites": 55,
+      "atlas_pages": 1,
+      "bytes": 391962
+    },
+    {
+      "id": "crystalline",
+      "manifest": "crystalline/manifest.json",
+      "preview": "crystalline/preview.png",
+      "sprites": 41,
+      "atlas_pages": 1,
+      "bytes": 231078
+    },
+    {
+      "id": "ghost",
+      "manifest": "ghost/manifest.json",
+      "preview": "ghost/preview.png",
+      "sprites": 33,
+      "atlas_pages": 1,
+      "bytes": 162475
+    },
+    {
+      "id": "scorpio-7",
+      "manifest": "scorpio-7/manifest.json",
+      "preview": "scorpio-7/preview.png",
+      "sprites": 139,
+      "atlas_pages": 1,
+      "bytes": 1397868
+    }
+  ]
+}

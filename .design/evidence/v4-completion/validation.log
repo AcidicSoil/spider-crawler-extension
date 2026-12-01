@@ -1,0 +1,87 @@
+
+$ mise run test
+[test] $ ./scripts/test.sh
+bun test v1.4.5 (a7733435c)
+
+tests/backend.test.mjs:
+(pass) backend assigns, verifies and persists real spider actions [419.37ms]
+(pass) backend rejects invalid candidates, forged sessions and page origins [121.25ms]
+(pass) backend serves extension preview without exposing local files [124.94ms]
+(pass) session isolation and origin validation prevent unintended action writes [121.64ms]
+(pass) server disconnect and restart restore persisted sessions without duplicating actions [190.98ms]
+(pass) bounded JSON payload validation rejects oversized and malformed requests [154.87ms]
+
+ 6 pass
+ 0 fail
+Ran 6 tests across 1 file. [1187.00ms]
+✔ active extension context permits animation (9.675653ms)
+✔ disabled extension context is detected without throwing (3.971505ms)
+✔ animation loop tears down the overlay when extension context disappears (0.291089ms)
+✔ discovers only decision-capable installed models; never selects a default (62.713611ms)
+✔ refreshes llama router inventory without mistaking text output for incompatible decisions (26.097025ms)
+✔ unloaded GGUF file presets stay testable despite missing offline capability metadata (24.282137ms)
+✔ refresh failures retain previously discovered router models (18.520311ms)
+✔ rejects discovery from webpage senders and non-loopback model endpoints (1.450856ms)
+✔ keyless local Jev uses the exact user-selected model and System One payload (24.286084ms)
+✔ missing preferred model prevents guessing or sending a request (2.567156ms)
+✔ local discovery outage reports failure without changing stored model (18.018368ms)
+✔ remote Jev still requires its key and uses bearer authorization (1.772088ms)
+✔ discovers native System One model lists without output modality metadata (17.832522ms)
+﹣ live router discovery includes every cached model without reloading weights (0.218012ms) # SKIP
+﹣ live StartLux endpoint discovers and answers actual System One decisions (0.171552ms) # SKIP
+✔ auto-detects local decision models without selecting the first result (35.830005ms)
+✔ preserves unavailable selected model until the user changes it (19.633655ms)
+✔ outage leaves saved endpoint and model intact (17.002535ms)
+✔ changing local endpoint clears old selection and never picks an arbitrary model (32.564945ms)
+✔ switching remote/local provider preserves saved remote credentials (16.340404ms)
+✔ newly downloaded decision models appear on focus without replacing selection (33.264746ms)
+✔ model discovery polls only while the settings page is visible (77.563707ms)
+✔ text-output decision candidates remain selectable until inference is tested (16.404132ms)
+✔ servers without capability metadata list explicit opt-in models for testing (16.643242ms)
+✔ router reload failure is visibly reported with stale candidates retained (16.095494ms)
+✔ selected unverified model remains unique and testable (15.577592ms)
+✔ popup checks the real backend and opens recorded results (11.830579ms)
+✔ popup shows disconnected backend without hiding System One model (0.656087ms)
+✔ activation affects only the current tab and survives popup reopening (24.105095ms)
+✔ browser targets are assigned by the local backend; actions are reported (7.906444ms)
+✔ web pages cannot forge another tab or use administrative endpoints (3.564144ms)
+✔ every bundled design has a complete valid manifest and eight live legs (7.763443ms)
+✔ rejects invalid geometry, paths and atlas rectangles (0.85691ms)
+✔ sprite segment transform maps both projected endpoints (0.14967ms)
+✔ SCORPIO-7 uses state-specific action frames (0.279071ms)
+✔ bundled assets decode transactionally; a bad page releases decoded bitmaps (3.808787ms)
+✔ bundled catalog agrees with settings and actual atlas hashes (8.306363ms)
+✔ content scripts read only their own tab activation (19.631927ms)
+✔ closed tabs discard their activation state (10.038011ms)
+✔ inactive tabs do not draw; activation and deactivation create and remove overlays (16.379576ms)
+✔ activated tabs restore their spider after navigation (4.34237ms)
+✔ nine distinct contact profiles with projected anatomy anchors (33.562514ms)
+✔ contact commits once after anticipation and cancellation prevents commit (0.174809ms)
+✔ bounded directional fragments are stable and reduced motion is static (0.200397ms)
+✔ cancelling a new interaction preserves earlier cocoon aftermath (0.982411ms)
+✔ draws different real marks for each creature; reduced motion has no transforms (3.774127ms)
+✔ one clock reaches peak at contact then returns to rest (0.213143ms)
+✔ material classification stays within selected link and opt-in markup (0.250175ms)
+✔ material reactions draw bounded overlay geometry and never animate reduced motion (0.624008ms)
+✔ pose selection preserves width and exact joint anchors (1.011801ms)
+✔ all V4 assets validate and retain eight live legs (54.101068ms)
+✔ reachable presentation uses the same foot endpoint as the knee solver (31.062489ms)
+✔ rest sprite stays selected throughout the native page IK lift range (5.336537ms)
+✔ V4 swing recovery lands within reach without moving reachable planted feet (5.057228ms)
+✔ interaction playback shares native root, contact vertex and appendage frame (23.10636ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 507.407176
+
+$ mise run lint
+[lint] $ node scripts/verify-unpacked.mjs --syntax
+JavaScript syntax verified: 21 files
+
+$ mise run build
+[build] $ node scripts/verify-unpacked.mjs
+Unpacked extension verified: 19 atlas pages, 730 sprites, both schema versions

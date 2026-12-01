@@ -1,0 +1,14 @@
+{
+  "full_motion": {
+    "designs": 9,
+    "interactions": 18,
+    "max_landmark_gap_px": 0.9704578032557115,
+    "screenshots": 18
+  },
+  "reduced_motion": {
+    "designs": 9,
+    "interactions": 18,
+    "max_landmark_gap_px": 0.8283650282109891,
+    "screenshots": 18
+  }
+}

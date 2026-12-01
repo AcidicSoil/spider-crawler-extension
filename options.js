@@ -32,7 +32,7 @@ function updateDesign() {
   const preview = $('designPreview');
   preview.hidden = !active || !Object.hasOwn(DESIGNS,id);
   if (!preview.hidden) {
-    preview.src = 'assets/designs/' + id + '/preview.png';
+    preview.src = 'assets/designs-v4/' + id + '/preview.png';
     preview.alt = DESIGNS[id] + ' top-down preview';
   } else {
     preview.alt = '';

@@ -26,6 +26,7 @@
       "js": [
         "shared.js",
         "sprite-renderer.js",
+        "interaction-effects.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -50,7 +51,9 @@
     {
       "resources": [
         "assets/designs/*/manifest.json",
-        "assets/designs/*/atlas-*.png"
+        "assets/designs/*/atlas-*.png",
+        "assets/designs-v4/*/manifest.json",
+        "assets/designs-v4/*/atlas-*.png"
       ],
       "matches": [
         "http://*/*",

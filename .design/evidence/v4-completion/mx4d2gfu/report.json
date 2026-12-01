@@ -1,0 +1,18 @@
+{
+  "runId": "mx4d2gfu",
+  "reduced": false,
+  "retro": false,
+  "perf": false,
+  "lifecycle": false,
+  "record": false,
+  "crossOrigin": false,
+  "fallback": true,
+  "rows": [
+    {
+      "design": "armored",
+      "schema": 1,
+      "records": 1,
+      "stopped": true
+    }
+  ]
+}

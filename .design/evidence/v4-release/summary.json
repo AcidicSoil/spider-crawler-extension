@@ -1,0 +1,15 @@
+{
+  "pre_final_sustained_intervals": 5400,
+  "final_planner_intervals": 1620,
+  "final_planner_segments": 26064,
+  "final_action_segments": 8992,
+  "max_final_rescale": 0.04809807478814854,
+  "planted_corrections": 0,
+  "final_p95_max": 16.80000000000109,
+  "strict_frame_gate_pass": false,
+  "fallback_verified": true,
+  "action_frames_each": {
+    "bite": 24,
+    "wrap": 24
+  }
+}

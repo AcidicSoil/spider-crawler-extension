@@ -1,0 +1,28 @@
+{
+  "full": [
+    "mx4cjqs1"
+  ],
+  "reduced": [
+    "mx4cmm0v"
+  ],
+  "lifecycle": [
+    "mx4cqnsm"
+  ],
+  "perf": [
+    "mx4crb93",
+    "mx4cuaca"
+  ],
+  "retro": [
+    "mx4czlu0"
+  ],
+  "cross_origin": [
+    "mx4czlu0"
+  ],
+  "fallback": [
+    "mx4d2gfu"
+  ],
+  "recordings": [
+    "mx4d2ibc"
+  ],
+  "validation_log": "validation.log"
+}
